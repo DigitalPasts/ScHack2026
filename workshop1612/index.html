@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תרגילים · מתעודה ארכיונית לרשת פרוסופוגרפית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1C1B19;--muted:#5E5A52;--paper:#F2EEE6;--card:#FBF9F4;--rust:#8C2F1B;--teal:#2F5D62;--gold:#D9A441;--line:#D8D1C3}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Assistant,system-ui,sans-serif}
+header{padding:18px 16px 8px;max-width:860px;margin:auto}
+h1{font:700 1.5rem/1.2 "Frank Ruhl Libre",serif;margin:0 0 2px}
+h2{font:700 1.3rem/1.25 "Frank Ruhl Libre",serif;margin:8px 0 10px}
+h3{font-size:1.05rem;margin:18px 0 6px}
+.sub{color:var(--muted);font-size:.92rem}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .in{max-width:860px;margin:auto;display:flex;gap:6px;padding:8px 12px}
+nav button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 6px;font:600 1rem Assistant,sans-serif;color:var(--ink);cursor:pointer}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:860px;margin:auto;padding:8px 12px 60px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.note{border-inline-start:4px solid var(--gold)}
+.step{font-weight:700;color:var(--teal)}
+.src{font-size:.95rem}
+.ltr{direction:ltr;text-align:left;unicode-bidi:isolate}
+.translit{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:.86rem;line-height:1.7}
+.gap{display:inline-block;min-width:2.2em;padding:0 6px;border-radius:6px;background:#EADFC9;color:var(--rust);font-weight:700;text-align:center;unicode-bidi:isolate}
+.gap.ok{background:#D5E6E3;color:var(--teal)}
+.q{border-top:1px solid var(--line);padding:12px 0}
+.q:first-of-type{border-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.opt{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.opt.small{padding:4px 10px;font-size:.85rem}
+.conf .opt.on{background:var(--teal);border-color:var(--teal)}
+input[type=text],textarea{font:inherit;width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+.btn{display:inline-block;border:0;background:var(--rust);color:#fff;border-radius:10px;padding:11px 18px;font:700 1rem Assistant,sans-serif;cursor:pointer}
+.btn.alt{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--muted);font-size:.9rem}
+.bars{margin:6px 0 4px}
+.bar{display:grid;grid-template-columns:7.5em 1fr 3.2em;gap:8px;align-items:center;margin:3px 0;font-size:.92rem}
+.bar .t{height:16px;background:#E7E1D5;border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--teal)}
+.bar.hit .t i{background:var(--rust)}
+.bar .v{text-align:left;direction:ltr;font-variant-numeric:tabular-nums}
+.reveal{background:#E4EFEC;border:1px solid #B7D0CB;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:.93rem}
+.prompt{background:#fff;border:1px dashed var(--muted);border-radius:10px;padding:10px;font-size:.88rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.tab{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:.9rem}
+.tab.off{opacity:.35;text-decoration:line-through}
+.tab b{font-size:.95rem}
+.tab ul{margin:4px 0 0;padding-inline-start:18px}
+svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;touch-action:pan-y}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:.92rem}
+.stat b{font-size:1.15rem;color:var(--rust)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:.95rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+.status{font-size:.8rem;color:var(--muted);text-align:center;margin-top:24px}
+select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:#fff;width:100%}
+/* presenter screen */
+body.screen{font-size:20px}
+body.screen main,body.screen header{max-width:1400px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sgrid .box{margin:0}
+#qr{background:#fff;padding:10px;border-radius:12px;display:inline-block}
+@media (max-width:700px){.sgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">טוען…</h1>
+  <div class="sub" id="subtitle"></div>
+</header>
+<nav id="nav"><div class="in">
+  <button data-v="ex1" class="on">תרגיל 1 · משחק שאנון</button>
+  <button data-v="ex2">תרגיל 2 · הרשת</button>
+</div></nav>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+"use strict";
+const SHEET_ID="137qmi4UhaQvc3yXG1HUc8RxVFxu65UvCYB8mfotDdAo";
+const P=new URLSearchParams(location.search);
+const SCREEN=P.has("screen");
+const LS="sadna1612:";
+let C=null, SRC="", RESP=[], view=localStorage.getItem(LS+"view")||"ex1";
+const sid=localStorage.getItem(LS+"sid")||(()=>{const s=Math.random().toString(36).slice(2,10);localStorage.setItem(LS+"sid",s);return s})();
+const st=JSON.parse(localStorage.getItem(LS+"state")||"{}");
+st.g=st.g||{};st.c=st.c||{};st.chat=st.chat||["","","","",""];st.d=st.d||{};st.why=st.why||{};
+const save=()=>localStorage.setItem(LS+"state",JSON.stringify(st));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+
+/* ---------- loading content from the Google Sheet ---------- */
+function parseCSV(t){const rows=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c=='"')q=true;else if(c==','){r.push(f);f=""}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=""}else if(c!='\r')f+=c}
+ if(f!==""||r.length){r.push(f);rows.push(r)}return rows}
+async function tab(name){
+ const u=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(name)}&_=${Date.now()}`;
+ const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error(r.status);
+ const rows=parseCSV(await r.text());const h=rows.shift().map(s=>s.trim());
+ return rows.filter(x=>x.some(v=>v.trim())).map(x=>Object.fromEntries(h.map((k,i)=>[k,(x[i]||"").trim()])));
+}
+const split=s=>String(s||"").split(";").map(x=>x.trim()).filter(Boolean);
+async function loadSheet(){
+ const [s,src,g,m,cards,d]=await Promise.all(["settings","ex1_source","ex1_gaps","ex1_model","ex2_cards","ex2_decisions"].map(tab));
+ return {settings:Object.fromEntries(s.map(r=>[r.key,r.value])),
+  source:src.map(r=>({kind:r.kind,text:r.text})),
+  gaps:g.map(r=>({n:+r.n,label:r.label,options:split(r.options),answer:r.answer,explain:r.explain})),
+  model:m.map(r=>({question:r.question,candidate:r.candidate,prob:parseFloat(r.prob)||0})),
+  cards:cards.map(r=>({id:r.id,when:r.when,type:r.type,persons:split(r.persons)})),
+  decisions:d.map(r=>({id:r.id,question:r.question,names:split(r.names),hint:r.hint,answer:r.answer}))};
+}
+async function load(){
+ try{const n=await loadSheet();if(!n.gaps.length)throw 0;C=n;SRC="live"}
+ catch(e){if(!C){C=await (await fetch("content.json",{cache:"no-store"})).json();SRC="snapshot"}}
+}
+const S=k=>(C.settings[k]||"");
+const yes=v=>/^(כן|yes|true|1)$/i.test(String(v).trim());
+
+/* ---------- room answers via Google Form ---------- */
+function formPost(){let u=S("form_url");if(!u)return null;return u.replace(/\/viewform.*$/,"/formResponse").replace(/\/edit.*$/,"/formResponse")}
+async function send(obj){
+ const u=formPost(),e=S("form_entry");if(!u||!e){toast("נשמר במכשיר. ספירת החדר עוד לא הופעלה.");return}
+ obj.room=S("room");obj.sid=sid;obj.t=Date.now();
+ const body=new URLSearchParams();body.append(e.startsWith("entry.")?e:"entry."+e,JSON.stringify(obj));
+ try{await fetch(u,{method:"POST",mode:"no-cors",body});toast("נשלח לחדר ✓")}catch(err){toast("השליחה נכשלה. נסו שוב.")}
+}
+async function loadResp(){
+ if(!S("form_url"))return;
+ try{const rows=await tab(S("responses_sheet")||"Form Responses 1");
+  const out=[];for(const r of rows){const v=Object.values(r);for(const x of v){if(x&&x[0]=="{"){try{const o=JSON.parse(x);if(o.room==S("room"))out.push(o)}catch(e){}}}}
+  RESP=out}catch(e){}
+}
+function latest(ex){const m={};for(const o of RESP)if(o.ex==ex&&(!m[o.sid]||m[o.sid].t<o.t))m[o.sid]=o;return Object.values(m)}
+function tally(list){const m={};for(const x of list)if(x)m[x]=(m[x]||0)+1;return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function bars(entries,total,hit){if(!total)return `<div class="muted">עוד אין תשובות.</div>`;
+ return `<div class="bars">`+entries.map(([k,v])=>`<div class="bar ${hit&&k==hit?"hit":""}"><span>${esc(k)}</span><span class="t"><i style="width:${(100*v/total).toFixed(0)}%"></i></span><span class="v">${typeof v=="number"&&total==100?v.toFixed(1)+"%":v}</span></div>`).join("")+`</div>`}
+
+/* ---------- Exercise 1 ---------- */
+function fillGaps(text,mode){return esc(text).replace(/\[(\d)\]/g,(m,n)=>{const g=C.gaps.find(x=>x.n==n);
+ const rv=yes(S("ex1_reveal"));let v=rv?g?.answer:(st.g[n]||"");
+ if(mode=="translit"||mode=="english")v=rv&&g?"["+n+"]":"";
+ return `<span class="gap ${rv?"ok":""}">${v?esc(v):"["+n+"]"}</span>`})}
+function ex1(){
+ const rv=yes(S("ex1_reveal"));
+ let h=`<h2>${esc(S("ex1_title"))}</h2>
+ <div class="box note"><b>מה זה משחק שאנון?</b><br>${esc(S("ex1_shannon"))}</div>
+ <div class="box src"><div class="muted">${esc(S("ex1_source_note"))}</div>
+ <h3>תעתיק</h3><div class="ltr translit">${C.source.filter(s=>s.kind=="translit").map(s=>fillGaps(s.text,"translit")).join("<br>")}</div>
+ <h3>סיכום באנגלית (NaBuCCo)</h3><div class="ltr">${C.source.filter(s=>s.kind=="english").map(s=>fillGaps(s.text,"english")).join("<br>")}</div>
+ <h3>תרגום עברי</h3><div>${C.source.filter(s=>s.kind=="hebrew").map(s=>fillGaps(s.text,"hebrew")).join("<br>")}</div></div>
+ <div class="box"><div class="step">${esc(S("ex1_stepA"))}</div>`;
+ for(const g of C.gaps){const other=st.g[g.n]&&!g.options.includes(st.g[g.n]);
+  h+=`<div class="q"><b>[${g.n}] ${esc(g.label)}</b><div class="opts">`+
+  g.options.map(o=>`<button class="opt ${st.g[g.n]==o?"on":""}" data-g="${g.n}" data-o="${esc(o)}">${esc(o)}</button>`).join("")+
+  `<button class="opt ${other?"on":""}" data-g="${g.n}" data-other="1">אחר…</button></div>`+
+  (other||st["oth"+g.n]?`<input type="text" data-gt="${g.n}" placeholder="הניחוש שלכם" value="${other?esc(st.g[g.n]):""}">`:"")+
+  `<div class="opts conf"><span class="muted">ביטחון:</span>`+["גבוה","בינוני","נמוך"].map(c=>`<button class="opt small ${st.c[g.n]==c?"on":""}" data-c="${g.n}" data-o="${c}">${c}</button>`).join("")+`</div>`+
+  (rv?`<div class="reveal"><b>התשובה: ${esc(g.answer)}</b>${st.g[g.n]?(st.g[g.n]==g.answer?" · צדקתם":" · ניחשתם "+esc(st.g[g.n])):""}<br>${esc(g.explain)}</div>`:"")+`</div>`}
+ h+=`<div class="row"><button class="btn" id="send1">שליחה לחדר</button><span class="muted">${Object.keys(st.g).length}/${C.gaps.length} מולאו</span></div></div>`;
+ // step B: room
+ const L=latest("1");
+ h+=`<div class="box"><div class="step">${esc(S("ex1_stepB"))}</div>`;
+ if(!S("form_url"))h+=`<div class="muted">ספירת החדר תופיע כאן כשהמנחה יפעיל אותה.</div>`;
+ else{h+=`<div class="muted">${L.length} משתתפים שלחו.</div>`;
+  for(const g of C.gaps){const t=tally(L.map(o=>o.g&&o.g[g.n]));h+=`<h3>[${g.n}] ${esc(g.label)}</h3>`+bars(t,L.length,rv?g.answer:null)}}
+ h+=`</div>`;
+ // step C: chat + model
+ h+=`<div class="box"><div class="step">${esc(S("ex1_stepC"))}</div>
+ <div class="prompt ltr" id="prompt">${esc(S("ex1_prompt"))}</div>
+ <div class="row" style="margin:8px 0"><button class="btn ghost" id="copy">העתקת השאלה</button></div>
+ ${st.chat.map((v,i)=>`<div class="row" style="margin:4px 0"><span class="muted" style="width:5.5em">שיחה ${i+1}</span><input type="text" data-chat="${i}" value="${esc(v)}" style="flex:1" placeholder="מה ענה הצ'ט?"></div>`).join("")}
+ <div class="row" style="margin-top:8px"><button class="btn alt" id="send1c">שליחת תשובות הצ'ט לחדר</button></div>`;
+ if(S("form_url")){const ch=tally(L.flatMap(o=>(o.chat||[]).map(x=>normChat(x))));const n=ch.reduce((a,b)=>a+b[1],0);
+  h+=`<h3>מה ענו הצ'טים בחדר (${n} תשובות)</h3>`+bars(ch,n,rv?C.gaps[1]?.answer:null)}
+ h+=`<h3>ומה רואה מודל פתוח מבפנים</h3><div class="muted">ההסתברות שהמודל Qwen2.5-1.5B נותן לכל אפשרות. חושב מראש.</div>`;
+ const qs=[...new Set(C.model.map(m=>m.question))];
+ for(const q of qs){const e=C.model.filter(m=>m.question==q).map(m=>[m.candidate,m.prob]);h+=`<h3 dir="auto" style="text-align:right">${esc(q)}</h3>`+bars(e,100,rv?(q.includes("עיר")?C.gaps[3]?.answer:C.gaps[1]?.answer):null)}
+ h+=`<div class="box note" style="margin-top:14px">${esc(S("ex1_discussion"))}</div></div>`;
+ return h;
+}
+const CHAT_MAP={bel:"בל",bēl:"בל",nabu:"נבו","nabû":"נבו",marduk:"מרדוך",shamash:"שמש","šamaš":"שמש",nergal:"נרגל",yahu:"יהו","yāhû":"יהו",yahweh:"יהו",yaw:"יהו","yāw":"יהו",yhwh:"יהו",yah:"יהו",sin:"סין",ea:"אאה"};
+function normChat(x){x=String(x||"").trim();if(!x)return "";const k=x.toLowerCase().replace(/[^a-zāēīūâêîûšṣṭḫ]/g,"");return CHAT_MAP[k]||x}
+
+/* ---------- Exercise 2: network ---------- */
+const pname=p=>p.replace(/\s*\(.*\)\s*$/,"").trim();
+const short=n=>n;
+function graph(merge,removed){
+ const canon=n=>merge[n]||n;const adj=new Map();
+ for(const c of C.cards){if(c.id==removed)continue;const ps=[...new Set(c.persons.map(p=>canon(pname(p))))];
+  for(const p of ps)if(!adj.has(p))adj.set(p,new Set());
+  for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){adj.get(ps[i]).add(ps[j]);adj.get(ps[j]).add(ps[i])}}
+ return adj}
+function betweenness(adj){const V=[...adj.keys()],B=Object.fromEntries(V.map(v=>[v,0]));
+ for(const s of V){const S=[],Pp={},sg={},d={};for(const v of V){Pp[v]=[];sg[v]=0;d[v]=-1}sg[s]=1;d[s]=0;const Q=[s];
+  while(Q.length){const v=Q.shift();S.push(v);for(const w of adj.get(v)){if(d[w]<0){Q.push(w);d[w]=d[v]+1}if(d[w]==d[v]+1){sg[w]+=sg[v];Pp[w].push(v)}}}
+  const dl={};for(const v of V)dl[v]=0;while(S.length){const w=S.pop();for(const v of Pp[w])dl[v]+=sg[v]/sg[w]*(1+dl[w]);if(w!=s)B[w]+=dl[w]}}
+ for(const v of V)B[v]/=2;return B}
+function components(adj){const seen=new Set();let n=0;for(const v of adj.keys()){if(seen.has(v))continue;n++;const Q=[v];seen.add(v);while(Q.length){const x=Q.pop();for(const w of adj.get(x))if(!seen.has(w)){seen.add(w);Q.push(w)}}}return n}
+function comps(adj){const seen=new Set(),out=[];for(const v of adj.keys()){if(seen.has(v))continue;const c=[],Q=[v];seen.add(v);while(Q.length){const x=Q.pop();c.push(x);for(const w of adj.get(x))if(!seen.has(w)){seen.add(w);Q.push(w)}}out.push(c)}return out.sort((a,b)=>b.length-a.length)}
+function layout(adj,W,H){
+ const cs=comps(adj),p={},cen={};let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ // largest component gets the main area, smaller ones are stacked in a side column
+ const side=cs.length>1?W*.3:0;
+ cs.forEach((c,i)=>{let cx,cy,cw,ch;if(i==0){cx=(W-side)/2+side;cy=H/2;cw=W-side;ch=H}else{const n=cs.length-1;ch=H/n;cw=side;cx=side/2;cy=ch*(i-1)+ch/2}
+  c.forEach((v,j)=>{cen[v]={x:cx,y:cy,w:cw,h:ch,n:c.length};const a=j*2.4;p[v]={x:cx+Math.cos(a)*cw*.25*(.6+rnd()*.4),y:cy+Math.sin(a)*ch*.25*(.6+rnd()*.4)}})});
+ const V=[...adj.keys()];
+ for(let it=0;it<500;it++){const t=(1-it/500)*14+.3,disp={};V.forEach(v=>disp[v]={x:0,y:0});
+  for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){const u=V[i],w=V[j];if(cen[u].x!=cen[w].x||cen[u].y!=cen[w].y)continue;
+   const k=Math.sqrt(cen[u].w*cen[u].h/Math.max(cen[u].n,2))*.55;const a=p[u],b=p[w];let dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy)||.01;const f=k*k/d;dx/=d;dy/=d;disp[u].x+=dx*f;disp[u].y+=dy*f;disp[w].x-=dx*f;disp[w].y-=dy*f}
+  for(const v of V)for(const w of adj.get(v)){if(v>w)continue;const k=Math.sqrt(cen[v].w*cen[v].h/Math.max(cen[v].n,2))*.55;const a=p[v],b=p[w];let dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy)||.01;const f=d*d/k;dx/=d;dy/=d;disp[v].x-=dx*f;disp[v].y-=dy*f;disp[w].x+=dx*f;disp[w].y+=dy*f}
+  for(const v of V){const c=cen[v];disp[v].x+=(c.x-p[v].x)*.15;disp[v].y+=(c.y-p[v].y)*.15;const d=Math.hypot(disp[v].x,disp[v].y)||1;
+   p[v].x=Math.min(c.x+c.w/2-40,Math.max(c.x-c.w/2+40,p[v].x+disp[v].x/d*Math.min(d,t)));p[v].y=Math.min(c.y+c.h/2-18,Math.max(c.y-c.h/2+28,p[v].y+disp[v].y/d*Math.min(d,t)))}}
+ return p}
+function mergeMap(dec){const m={};for(const d of C.decisions){if(dec[d.id]!="כן")continue;const [h,...r]=d.names;for(const n of r)m[n]=h}return m}
+function netSVG(dec,removed,showNums,big){
+ const adj=graph(mergeMap(dec),removed),B=betweenness(adj),W=big?900:(innerWidth<600?440:720),H=big?560:(innerWidth<600?560:480),p=layout(adj,W,H);
+ const top=Object.entries(B).sort((a,b)=>b[1]-a[1]);const max=top[0]?top[0][1]:0;
+ const merged=new Set(Object.values(mergeMap(dec)));
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="רשת האנשים">`;
+ for(const v of adj.keys())for(const w of adj.get(v))if(v<w)s+=`<line x1="${p[v].x}" y1="${p[v].y}" x2="${p[w].x}" y2="${p[w].y}" stroke="#B9B1A2" stroke-width="2"/>`;
+ for(const v of adj.keys()){const b=B[v],r=7+(max?14*b/max:0),hot=showNums&&max&&b==max;
+  s+=`<circle cx="${p[v].x}" cy="${p[v].y}" r="${r}" fill="${hot?"#8C2F1B":merged.has(v)?"#D9A441":"#2F5D62"}" stroke="#fff" stroke-width="2"/>`+
+  `<text x="${p[v].x}" y="${p[v].y-r-5}" text-anchor="middle" font-size="${big?15:(innerWidth<600?14:13)}" font-family="Assistant,sans-serif" fill="#1C1B19" direction="ltr">${esc(short(v))}${merged.has(v)?" *":""}${showNums&&b?" · "+Math.round(b):""}</text>`}
+ s+=`</svg>`;
+ const stats=`<div class="stats"><span class="stat">רכיבים נפרדים: <b>${components(adj)}</b></span><span class="stat">אנשים: <b>${adj.size}</b></span>`+
+  (showNums?`<span class="stat">המתווך: <b class="ltr">${esc(short(top[0][0]))}</b> (${Math.round(top[0][1])})</span>`+(top[1]?`<span class="stat">אחריו: <span class="ltr">${esc(short(top[1][0]))}</span> (${Math.round(top[1][1])})</span>`:""):"")+`</div>`;
+ return stats+s+`<div class="muted">גודל העיגול = ציון מתווכוּת (betweenness). צהוב * = אדם שאוחד מכמה רישומים.</div>`}
+function allPersons(){return [...new Set(C.cards.flatMap(c=>c.persons.map(pname)))]}
+function ex2(){
+ const rv=yes(S("ex2_reveal")),rem=S("ex2_remove");
+ let h=`<h2>${esc(S("ex2_title"))}</h2><div class="box note">${esc(S("ex2_intro"))}</div>
+ <div class="box"><div class="step">${esc(S("ex2_step1"))}</div><div class="cards">`+
+ C.cards.map(c=>`<div class="tab ${st.removed&&c.id==rem?"off":""}"><b class="ltr">${esc(c.id)}</b> · ${esc(c.when)}<div class="muted">${esc(c.type)}</div><ul>${c.persons.map(p=>`<li class="ltr" style="text-align:right">${esc(p)}</li>`).join("")}</ul></div>`).join("")+`</div></div>`;
+ h+=`<div class="box"><div class="step">${esc(S("ex2_step2"))}</div>
+ <select id="broker"><option value="">בחרו אדם…</option>${allPersons().map(p=>`<option ${st.broker==p?"selected":""} value="${esc(p)}">${esc(p)}</option>`).join("")}</select>
+ <div class="row" style="margin-top:8px"><button class="btn" id="send2a" ${st.broker?"":"disabled"}>שליחה וחשיפת המספרים</button></div></div>`;
+ h+=`<div class="box"><div class="step">${esc(S("ex2_step3"))}</div>`;
+ for(const d of C.decisions){h+=`<div class="q"><b>${esc(d.question)}</b><div class="muted">${esc(d.hint)}</div><div class="opts">`+
+  ["כן","לא","לא בטוח"].map(o=>`<button class="opt ${st.d[d.id]==o?"on":""}" data-d="${d.id}" data-o="${o}">${o}</button>`).join("")+`</div>
+  <input type="text" data-why="${d.id}" placeholder="נימוק במשפט אחד" value="${esc(st.why[d.id]||"")}">`+
+  (rv?`<div class="reveal"><b>הכרעת החוקרים: ${esc(d.answer)}</b></div>`:"")+`</div>`}
+ h+=`<div class="row" style="margin-top:6px"><button class="btn" id="send2b">שליחת ההכרעות לחדר</button></div></div>`;
+ h+=`<div class="box"><div class="step">${esc(S("ex2_step4"))}</div>
+ <div class="row" style="margin-bottom:8px"><button class="btn ${st.removed?"alt":"ghost"}" id="rm">${st.removed?"להחזיר את "+esc(rem):"להוציא את "+esc(rem)}</button></div>
+ <div id="net">${netSVG(st.d,st.removed?rem:null,!!st.shown)}</div></div>`;
+ if(S("form_url")){const L=latest("2");h+=`<div class="box"><div class="step">החדר (${L.length} משתתפים)</div><h3>מי המתווך לדעת החדר?</h3>`+bars(tally(L.map(o=>o.broker&&short(o.broker))),L.filter(o=>o.broker).length);
+  for(const d of C.decisions){const t=tally(L.map(o=>o.d&&o.d[d.id]));h+=`<h3>${esc(d.question)}</h3>`+bars(t,L.filter(o=>o.d&&o.d[d.id]).length,rv?d.answer:null)}h+=`</div>`}
+ if(rv)h+=`<div class="box reveal">${esc(S("ex2_reveal_text"))}</div>`;
+ return h}
+
+/* ---------- presenter screen ---------- */
+function screen(){
+ const url=location.href.split("?")[0];const L1=latest("1"),L2=latest("2");
+ let qr="";try{const q=qrcode(0,"M");q.addData(url);q.make();qr=q.createSvgTag({cellSize:5,margin:2})}catch(e){}
+ let h=`<div class="sgrid"><div class="box"><h2>היכנסו מהטלפון או מהלפטופ</h2><div id="qr">${qr}</div><div class="ltr" style="font-size:1.1rem;margin-top:8px">${esc(url)}</div>
+ <div class="muted" style="margin-top:6px">חדר: ${esc(S("room"))} · תוכן: ${SRC=="live"?"מהגיליון":"עותק שמור"} · ${S("form_url")?"ספירה פעילה":"ספירה כבויה"}</div></div>
+ <div class="box"><h2>תרגיל 1: החדר (${L1.length})</h2>`;
+ for(const g of C.gaps)h+=`<h3>[${g.n}] ${esc(g.label)}</h3>`+bars(tally(L1.map(o=>o.g&&o.g[g.n])),L1.length,yes(S("ex1_reveal"))?g.answer:null);
+ const ch=tally(L1.flatMap(o=>(o.chat||[]).map(normChat)));h+=`<h3>הצ'טים ענו (${ch.reduce((a,b)=>a+b[1],0)})</h3>`+bars(ch,ch.reduce((a,b)=>a+b[1],0));
+ h+=`</div><div class="box"><h2>תרגיל 2: הכרעות החדר (${L2.length})</h2><h3>מי המתווך?</h3>`+bars(tally(L2.map(o=>o.broker&&short(o.broker))),L2.filter(o=>o.broker).length);
+ const maj={};for(const d of C.decisions){const t=tally(L2.map(o=>o.d&&o.d[d.id]));maj[d.id]=t[0]?t[0][0]:"לא";h+=`<h3>${esc(d.question)}</h3>`+bars(t,L2.filter(o=>o.d&&o.d[d.id]).length,yes(S("ex2_reveal"))?d.answer:null)}
+ h+=`</div><div class="box"><h2>הרשת לפי רוב החדר</h2>${netSVG(maj,null,true,true)}</div></div>`;
+ return h}
+
+/* ---------- render & events ---------- */
+function render(){
+ document.title=S("title")+" · תרגילים";$("#title").textContent=S("title");$("#subtitle").textContent=S("subtitle");
+ const y=scrollY;
+ if(SCREEN){document.body.classList.add("screen");$("#nav").style.display="none";$("#main").innerHTML=screen()}
+ else{document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==view));
+  $("#main").innerHTML=(view=="ex1"?ex1():ex2())+`<div class="status">${esc(S("sources"))}<br>${SRC=="live"?"התוכן מתעדכן מהגיליון":"עותק שמור של התוכן"}</div>`}
+ scrollTo(0,y)}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.closest("nav")){view=b.dataset.v;localStorage.setItem(LS+"view",view);render();scrollTo(0,0);return}
+ if(b.dataset.g){if(b.dataset.other){st["oth"+b.dataset.g]=1;delete st.g[b.dataset.g]}else{st.g[b.dataset.g]=b.dataset.o;delete st["oth"+b.dataset.g]}save();render();return}
+ if(b.dataset.c){st.c[b.dataset.c]=b.dataset.o;save();render();return}
+ if(b.dataset.d){st.d[b.dataset.d]=b.dataset.o;save();render();return}
+ if(b.id=="send1"){send({ex:"1",g:st.g,c:st.c,chat:st.chat});loadResp().then(render);return}
+ if(b.id=="send1c"){send({ex:"1",g:st.g,c:st.c,chat:st.chat});loadResp().then(render);return}
+ if(b.id=="copy"){navigator.clipboard?.writeText(S("ex1_prompt")).then(()=>toast("השאלה הועתקה"),()=>toast("סמנו והעתיקו ידנית"));return}
+ if(b.id=="send2a"){st.shown=1;save();send({ex:"2",broker:st.broker,d:st.d,why:st.why});render();return}
+ if(b.id=="send2b"){send({ex:"2",broker:st.broker,d:st.d,why:st.why});loadResp().then(render);return}
+ if(b.id=="rm"){st.removed=!st.removed;save();render();return}
+});
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.dataset.gt){const v=t.value.trim();if(v)st.g[t.dataset.gt]=v;else delete st.g[t.dataset.gt];save()}
+ if(t.dataset.chat!==undefined){st.chat[+t.dataset.chat]=t.value;save()}
+ if(t.dataset.why){st.why[t.dataset.why]=t.value;save()}});
+document.addEventListener("change",e=>{if(e.target.id=="broker"){st.broker=e.target.value;save();render()}});
+const typing=()=>document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+(async()=>{await load();await loadResp();render();
+ setInterval(async()=>{await load();await loadResp();if(!typing())render()},SCREEN?6000:25000)})();
+</script>
+</body>
+</html>

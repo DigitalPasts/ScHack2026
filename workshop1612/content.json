@@ -1,0 +1,327 @@
+{
+ "settings": {
+  "room": "סדנה-1612-א",
+  "title": "מתעודה ארכיונית לרשת פרוסופוגרפית",
+  "subtitle": "סדנת היסטוריה חישובית · מכון ון ליר · 16.12.2026",
+  "ex1_title": "תרגיל 1: משחק שאנון על שטר חוב מאל-יהודו",
+  "ex1_shannon": "ב-1951 נתן קלוד שאנון לנבדקים טקסט באנגלית, וביקש מהם לנחש את האות הבאה. לפי מספר הניחושים הוא מדד כמה הטקסט צפוי. מודל שפה מתאמן על אותו משחק בדיוק: הוא מנחש את המילה הבאה במיליארדי משפטים ומשתפר מכל טעות. היום אתם המודל.",
+  "ex1_source_note": "CUSAS 28 4, שטר חוב על שעורה. אל-יהודו (\"עיר יהודה\"), בבל, 550 לפנה\"ס. Pearce & Wunsch 2014.",
+  "ex1_stepA": "שלב א (3 דקות): השלימו את חמשת החסרים, וסמנו כמה אתם בטוחים בכל ניחוש.",
+  "ex1_stepB": "שלב ב (3 דקות): כך ענה החדר. איפה הסכמנו? איפה התפזרנו?",
+  "ex1_stepC": "שלב ג (4 דקות): פתחו צ'ט (ChatGPT, Claude או Gemini). הדביקו את השאלה בחמש שיחות חדשות, ורשמו כאן מה ענה המודל בכל פעם.",
+  "ex1_prompt": "Here is a line from a Neo-Babylonian promissory note (550 BCE): \"barley, property of [GAP]-šarra-uṣur son of Nubāya, owed by Ṣidqī-Yāw son of Šillem.\" Which divine name fills the gap? Give one answer only.",
+  "ex1_discussion": "לדיון: איפה החדר והמודל הסכימו? באיזה חסר המודל היה בטוח בעצמו, ובכל זאת טעה?",
+  "ex1_reveal": "לא",
+  "ex2_title": "תרגיל 2: שבעה לוחות, רשת אחת",
+  "ex2_intro": "כל לוח מחבר בין האנשים שמופיעים בו. כשמחברים את כל הלוחות מקבלים רשת של אנשים (הטלה). מי שיושב על הכי הרבה מסלולים בין אחרים הוא המתווך.",
+  "ex2_step1": "שלב 1 (3 דקות): עברו על שבעת הכרטיסים. הרשת למטה נבנית מהם.",
+  "ex2_step2": "שלב 2 (2 דקות): לפני שאתם מסתכלים על המספרים, מי לדעתכם המתווך החשוב ביותר?",
+  "ex2_step3": "שלב 3 (3 דקות): הכריעו שלוש שאלות זהות, ונמקו כל אחת במשפט אחד. הרשת משתנה לפי ההכרעות שלכם.",
+  "ex2_step4": "שלב 4 (2 דקות): הוציאו לוח אחד מהרשת. מה קרה?",
+  "ex2_remove": "CUSAS 28 9",
+  "ex2_reveal": "לא",
+  "ex2_reveal_text": "Pearce 2015 מזהה את בל-שר-אצר ויהו-שר-אצר בן נובאיה כאדם אחד. בלי איחוד יש 3 רכיבים נפרדים וצדקי-יאו הוא המתווך. איחוד רפא-יאו יוצר רשת אחת, ורפא-יאו עוקף את צדקי-יאו. הוצאת CUSAS 28 9 מפרקת שוב את הרשת: לוח אחד מחזיק את הגשר.",
+  "form_url": "",
+  "form_entry": "",
+  "sources": "מקורות: סיכומי NaBuCCo ל-CUSAS 28 (K. Abraham 2023); Pearce & Wunsch 2014, CUSAS 28; Pearce 2015, Identifying Judeans and Judean Identity; Shannon 1951. הסתברויות המודל: Qwen2.5-1.5B, חושבו מראש.",
+  "responses_sheet": "Form Responses 1"
+ },
+ "source": [
+  {
+   "kind": "translit",
+   "text": "1. 7 GUR 2 (PI) 3 BÁN [1]"
+  },
+  {
+   "kind": "translit",
+   "text": "2. šá m.d[2]-LUGAL-URÙ A-šú šá mnu-ba-a-a"
+  },
+  {
+   "kind": "translit",
+   "text": "3. ina muḫ-ḫi mṣi-id-qí-ia-a-ma A-šú šá mšil-lim"
+  },
+  {
+   "kind": "translit",
+   "text": "4. ina ITI.[3] ina KÁ ka-lak-ku i-nam-din …"
+  },
+  {
+   "kind": "translit",
+   "text": "… LÚ.UMBISAG mdAG-URÙ A-šú šá mdAG-NUMUN-BA-šá"
+  },
+  {
+   "kind": "translit",
+   "text": "[4] ITI.GAN UD.16.KAM MU.6.KAM [5] LUGAL TIN.TIR.KI"
+  },
+  {
+   "kind": "english",
+   "text": "Promissory note for barley. B owes barley (7;2.3 kor) to A … he will deliver it at the entrance to the harvest collection point (ina bāb kalakki) in the 3rd month … The debtor undertakes to pay the capital amount and a 20% surplus. Scribe: Nabû-uṣur/Nabû-zēru-iqīša. A = [2]-šarru-uṣur/Nubāya; B = Ṣidqī-Yāw/Šillem."
+  },
+  {
+   "kind": "hebrew",
+   "text": "7 כור 2 פאן 3 סאה של [1], נכסו של [2]-שר-אצר בן נובאיה, על צדקי-יאו בן שלם. בחודש [3] ימסור אותה בשער הגורן, ועל כל כור יוסיף 2 פאן. עדים; הסופר: נבו-אצר בן נבו-זר-איקישה. [4], כסלו, יום 16, שנה 6 של [5], מלך בבל."
+  }
+ ],
+ "gaps": [
+  {
+   "n": 1,
+   "label": "על מה החוב?",
+   "options": [
+    "שעורה",
+    "תמרים",
+    "כסף",
+    "שומשום",
+    "צמר"
+   ],
+   "answer": "שעורה",
+   "explain": "SE.BAR. אותו מוצר חוזר בסיכום: Promissory note for barley."
+  },
+  {
+   "n": 2,
+   "label": "שם האל בשם המלווה",
+   "options": [
+    "בל",
+    "נבו",
+    "מרדוך",
+    "שמש",
+    "נרגל",
+    "יהו"
+   ],
+   "answer": "יהו",
+   "explain": "בלוח כתוב mdia-hu-ú-LUGAL-URÙ, יהו-שר-אצר. אבל באותו אדם, ב-CUSAS 28 2 ו-3, כתוב mdEN-LUGAL-URÙ, בל-שר-אצר (כמו בלשאצר, דניאל ה). Pearce 2015."
+  },
+  {
+   "n": 3,
+   "label": "באיזה חודש ימסור?",
+   "options": [
+    "ניסן",
+    "אייר",
+    "סיון",
+    "תמוז",
+    "אב"
+   ],
+   "answer": "סיון",
+   "explain": "SIG4, החודש השלישי, זמן קציר השעורה."
+  },
+  {
+   "n": 4,
+   "label": "היכן נכתב הלוח?",
+   "options": [
+    "בבל",
+    "ניפור",
+    "אורוך",
+    "סיפר",
+    "בורסיפה",
+    "אל-יהודו"
+   ],
+   "answer": "אל-יהודו",
+   "explain": "URU šá LÚ.ia-a-hu-du-a-a, \"עיר היהודאים\"."
+  },
+  {
+   "n": 5,
+   "label": "באיזה מלך מתוארך הלוח?",
+   "options": [
+    "נבוכדנצר",
+    "נבונאיד",
+    "כורש",
+    "דריווש",
+    "נריגליסר"
+   ],
+   "answer": "נבונאיד",
+   "explain": "שנה 6 של נבונאיד, 550 לפנה\"ס (Pearce כותבת שנה 5)."
+  }
+ ],
+ "model": [
+  {
+   "question": "[?]-šarra-uṣur, בלי הקשר",
+   "candidate": "בל",
+   "prob": 93.5
+  },
+  {
+   "question": "[?]-šarra-uṣur, בלי הקשר",
+   "candidate": "נבו",
+   "prob": 4.1
+  },
+  {
+   "question": "[?]-šarra-uṣur, בלי הקשר",
+   "candidate": "מרדוך",
+   "prob": 1.6
+  },
+  {
+   "question": "[?]-šarra-uṣur, בלי הקשר",
+   "candidate": "נרגל",
+   "prob": 0.7
+  },
+  {
+   "question": "[?]-šarra-uṣur, בלי הקשר",
+   "candidate": "שמש",
+   "prob": 0.1
+  },
+  {
+   "question": "[?]-šarra-uṣur, בלי הקשר",
+   "candidate": "יהו",
+   "prob": 0.0
+  },
+  {
+   "question": "[?]-šarra-uṣur, עם ההקשר של אל-יהודו",
+   "candidate": "בל",
+   "prob": 46.2
+  },
+  {
+   "question": "[?]-šarra-uṣur, עם ההקשר של אל-יהודו",
+   "candidate": "נבו",
+   "prob": 39.1
+  },
+  {
+   "question": "[?]-šarra-uṣur, עם ההקשר של אל-יהודו",
+   "candidate": "מרדוך",
+   "prob": 13.8
+  },
+  {
+   "question": "[?]-šarra-uṣur, עם ההקשר של אל-יהודו",
+   "candidate": "נרגל",
+   "prob": 0.9
+  },
+  {
+   "question": "[?]-šarra-uṣur, עם ההקשר של אל-יהודו",
+   "candidate": "שמש",
+   "prob": 0.0
+  },
+  {
+   "question": "[?]-šarra-uṣur, עם ההקשר של אל-יהודו",
+   "candidate": "יהו",
+   "prob": 0.0
+  },
+  {
+   "question": "באיזו עיר נכתב הלוח?",
+   "candidate": "אורוך",
+   "prob": 53.0
+  },
+  {
+   "question": "באיזו עיר נכתב הלוח?",
+   "candidate": "ניפור",
+   "prob": 30.8
+  },
+  {
+   "question": "באיזו עיר נכתב הלוח?",
+   "candidate": "סיפר",
+   "prob": 13.8
+  },
+  {
+   "question": "באיזו עיר נכתב הלוח?",
+   "candidate": "בבל",
+   "prob": 2.1
+  },
+  {
+   "question": "באיזו עיר נכתב הלוח?",
+   "candidate": "בורסיפה",
+   "prob": 0.2
+  },
+  {
+   "question": "באיזו עיר נכתב הלוח?",
+   "candidate": "אל-יהודו",
+   "prob": 0.0
+  }
+ ],
+ "cards": [
+  {
+   "id": "CUSAS 28 2",
+   "when": "כ-563 לפנה\"ס · אל-יהודו",
+   "type": "שטר חוב: שעורה וכסף",
+   "persons": [
+    "Bēl-šarra-uṣur/Nubāya (מלווה)",
+    "Ṣidqī-Yāw/Šillem (לווה)"
+   ]
+  },
+  {
+   "id": "CUSAS 28 4",
+   "when": "550 · אל-יהודו",
+   "type": "שטר חוב: שעורה",
+   "persons": [
+    "Yāhû-šarra-uṣur/Nubāya (מלווה)",
+    "Ṣidqī-Yāw/Šillem (לווה)"
+   ]
+  },
+  {
+   "id": "CUSAS 28 5",
+   "when": "548 · אל-יהודו",
+   "type": "השכרת עבד ומשכון",
+   "persons": [
+    "Ṣidqī-Yāw/Šillem (בעל העבד)",
+    "Šikin-Yāw (שוכר)",
+    "Puhulla (עבד)"
+   ]
+  },
+  {
+   "id": "CUSAS 28 7",
+   "when": "551 · אל-יהודו",
+   "type": "שטר חוב: שעורה כדמי חכירה",
+   "persons": [
+    "Ninurta-ana-bītišu/Riḫētu (מלווה)",
+    "Rupā-Yāw/Samak-Yāw (לווה)",
+    "Enlil-šarru-uṣur (ערב)"
+   ]
+  },
+  {
+   "id": "CUSAS 28 8",
+   "when": "551 · Ālu-ša-Ṭūb-Yāw",
+   "type": "שטר חוב: תמרים ושעורה",
+   "persons": [
+    "Ṭūb-Yāw/Mukkêa (מלווה)",
+    "Rapā/Samak-Yāw (לווה)",
+    "fYapa-Yāhû (אם הלווה, ערבה)"
+   ]
+  },
+  {
+   "id": "CUSAS 28 9",
+   "when": "551 · Adabilu",
+   "type": "שטר חוב: כסף",
+   "persons": [
+    "Gummulu/Bi-ḫamê (מלווה)",
+    "Rapā-Yāw/Samak-Yāw (לווה)",
+    "Ṣidqī-Yāw/Šillem (ערב)",
+    "Umadatû/Daria (ערב)"
+   ]
+  },
+  {
+   "id": "CUSAS 28 11",
+   "when": "533 · אל-יהודו",
+   "type": "שטר חוב: שעורה",
+   "persons": [
+    "Šikin-Yāw/Yā-ḫīn (מלווה)",
+    "Rapā-Yāw/Samak-Yāw (לווה)"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "D1",
+   "question": "בל-שר-אצר ויהו-שר-אצר, שניהם בני נובאיה, מלווים של צדקי-יאו: אדם אחד?",
+   "names": [
+    "Bēl-šarra-uṣur/Nubāya",
+    "Yāhû-šarra-uṣur/Nubāya"
+   ],
+   "hint": "שימו לב לשם האל: בל הוא אל בבלי, יהו הוא אל יהודה.",
+   "answer": "כן"
+  },
+  {
+   "id": "D2",
+   "question": "רפא-יאו, רופא-יאו ורפא, שלושתם בני סמך-יאו: אדם אחד?",
+   "names": [
+    "Rapā-Yāw/Samak-Yāw",
+    "Rupā-Yāw/Samak-Yāw",
+    "Rapā/Samak-Yāw"
+   ],
+   "hint": "כתיב שונה של אותו שם? או שלושה אחים?",
+   "answer": "כן"
+  },
+  {
+   "id": "D3",
+   "question": "שיכין-יאו (548, בלי שם אב) ושיכין-יאו בן יא-חין (533): אדם אחד?",
+   "names": [
+    "Šikin-Yāw",
+    "Šikin-Yāw/Yā-ḫīn"
+   ],
+   "hint": "15 שנה בין הלוחות, ובאחד אין שם אב.",
+   "answer": "פתוח"
+  }
+ ]
+}

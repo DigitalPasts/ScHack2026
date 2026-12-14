@@ -58,11 +58,11 @@
   },
   {
    "kind": "translit",
-   "text": "2. šá md[2]-LUGAL-URÙ A-šú šá mnu-ba-a-a"
+   "text": "2. šá {m}{d}[2]-LUGAL-URÙ A-šú šá {m}nu-ba-a-a"
   },
   {
    "kind": "translit",
-   "text": "3. ina muḫ-ḫi mṣi-id-qí-ia-a-ma A-šú šá mšil-lim"
+   "text": "3. ina muḫ-ḫi {m}ṣi-id-qí-ia-a-ma A-šú šá {m}šil-lim"
   },
   {
    "kind": "translit",
@@ -70,11 +70,11 @@
   },
   {
    "kind": "translit",
-   "text": "… LÚ.UMBISAG mdAG-PAP A-šú šá mdAG-NUMUN-BA-šá"
+   "text": "… {lú}UMBISAG {m}{d}AG-PAP A-šú šá {m}{d}AG-NUMUN-BA-šá"
   },
   {
    "kind": "translit",
-   "text": "[4] ITI.GAN UD.16.KAM MU.6.KAM [5] LUGAL TIN.TIR.KI"
+   "text": "[4] ITI.GAN UD.16.KAM MU.6.KAM [5] LUGAL TIN.TIR{ki}"
   }
  ],
  "gaps": [
@@ -113,7 +113,7 @@
     "יהו"
    ],
    "answer": "יהו",
-   "explain": "בלוח כתוב mdia-hu-ú-LUGAL-URÙ, יהו-שר-אצר. אבל באותו אדם, ב-CUSAS 28 2 ו-3, כתוב mdEN-LUGAL-URÙ, בל-שר-אצר (כמו בלשאצר, דניאל ה). Pearce 2015.",
+   "explain": "בלוח כתוב {m}{d}ia-hu-ú-LUGAL-URÙ, יהו-שר-אצר. אבל באותו אדם, ב-CUSAS 28 2 ו-3, כתוב {m}{d}EN-LUGAL-URÙ, בל-שר-אצר (כמו בלשאצר, דניאל ה). Pearce 2015.",
    "label_en": "The divine name in the creditor's name",
    "options_en": [
     "Bēl",
@@ -124,7 +124,7 @@
     "Yāhû"
    ],
    "answer_en": "Yāhû",
-   "explain_en": "The tablet reads mdia-hu-ú-LUGAL-URÙ, Yāhû-šarra-uṣur. But the same man, in CUSAS 28 2 and 3, is written mdEN-LUGAL-URÙ, Bēl-šarra-uṣur (as in Belshazzar, Daniel 5). Pearce 2015."
+   "explain_en": "The tablet reads {m}{d}ia-hu-ú-LUGAL-URÙ, Yāhû-šarra-uṣur. But the same man, in CUSAS 28 2 and 3, is written {m}{d}EN-LUGAL-URÙ, Bēl-šarra-uṣur (as in Belshazzar, Daniel 5). Pearce 2015."
   },
   {
    "n": 3,
@@ -137,7 +137,7 @@
     "אב"
    ],
    "answer": "סיון",
-   "explain": "ITI.SIG4, סיון, החודש השלישי (בערך מאי-יוני), זמן קציר השעורה. כחצי שנה אחרי כתיבת הלוח בכסלו.",
+   "explain": "ITI.SIG₄, סיון, החודש השלישי (בערך מאי-יוני), זמן קציר השעורה. כחצי שנה אחרי כתיבת הלוח בכסלו.",
    "label_en": "In which month will he deliver?",
    "options_en": [
     "Nisannu",
@@ -147,7 +147,7 @@
     "Abu"
    ],
    "answer_en": "Simānu",
-   "explain_en": "ITI.SIG4, Simānu, the third month (roughly May-June), the barley harvest. About half a year after the tablet was written in Kislīmu."
+   "explain_en": "ITI.SIG₄, Simānu, the third month (roughly May-June), the barley harvest. About half a year after the tablet was written in Kislīmu."
   },
   {
    "n": 4,
@@ -161,7 +161,7 @@
     "אל-יהודו"
    ],
    "answer": "אל-יהודו",
-   "explain": "URU ia-a-hu-du, \"עיר יהודה\". בלוח המוקדם ביותר (572 לפנה\"ס) כתוב עוד URU šá LÚ.ia-a-hu-du-a-a, \"עיר היהודאים\"; מ-561 לפנה\"ס השם הוא כבר עיר יהודה (Pearce 2015).",
+   "explain": "{uru}ia-a-hu-du, \"עיר יהודה\". בלוח המוקדם ביותר (572 לפנה\"ס) כתוב עוד URU {lú}ia-a-hu-du-a-a, \"עיר היהודאים\"; מ-561 לפנה\"ס השם הוא כבר עיר יהודה (Pearce 2015).",
    "label_en": "Where was the tablet written?",
    "options_en": [
     "Babylon",
@@ -172,7 +172,7 @@
     "Āl-Yāhūdu"
    ],
    "answer_en": "Āl-Yāhūdu",
-   "explain_en": "URU ia-a-hu-du, \"Judah-town\". The earliest tablet (572 BCE) still writes URU šá LÚ.ia-a-hu-du-a-a, \"town of the Judeans\"; from 561 BCE it is Judah-town (Pearce 2015)."
+   "explain_en": "{uru}ia-a-hu-du, \"Judah-town\". The earliest tablet (572 BCE) still writes URU {lú}ia-a-hu-du-a-a, \"town of the Judeans\"; from 561 BCE it is Judah-town (Pearce 2015)."
   },
   {
    "n": 5,

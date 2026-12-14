@@ -26,6 +26,7 @@ main{max-width:860px;margin:auto;padding:8px 12px 60px}
 .step{font-weight:700;color:var(--teal)}
 .src{font-size:.95rem}
 .ltr{direction:ltr;text-align:left;unicode-bidi:isolate}
+.translit sup,.reveal sup{font-size:.7em;vertical-align:super;line-height:0}
 .translit{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:.86rem;line-height:1.7}
 .gap{display:inline-block;min-width:2.2em;padding:0 6px;border-radius:6px;background:#EADFC9;color:var(--rust);font-weight:700;text-align:center;unicode-bidi:isolate}
 .gap.ok{background:#D5E6E3;color:var(--teal)}
@@ -158,14 +159,15 @@ function bars(entries,total,hit){if(!total)return `<div class="muted">${tt("עו
  return `<div class="bars">`+entries.map(([k,v])=>`<div class="bar ${hit&&k==hit?"hit":""}"><span>${esc(D(k))}</span><span class="t"><i style="width:${(100*v/total).toFixed(0)}%"></i></span><span class="v">${typeof v=="number"&&total==100?v.toFixed(1)+"%":v}</span></div>`).join("")+`</div>`}
 
 /* ---------- Exercise 1 ---------- */
-function fillGaps(text,mode){return esc(text).replace(/\[(\d)\]/g,(m,n)=>{const g=C.gaps.find(x=>x.n==n);
+const akk=t=>esc(t).replace(/\{([^}]+)\}/g,"<sup>$1</sup>");
+function fillGaps(text,mode){return akk(text).replace(/\[(\d)\]/g,(m,n)=>{const g=C.gaps.find(x=>x.n==n);
  const rv=yes(S("ex1_reveal"));let v=rv?g?.answer:(st.g[n]||"");
  if(mode=="english"&&v)v=TR[v]||v;
  if(mode=="translit")v=rv&&g?"["+n+"]":"";
  return `<span class="gap ${rv?"ok":""}">${v?esc(v):"["+n+"]"}</span>`})}
 function srcPart(kind){const t=C.source.filter(s=>s.kind==kind).map(s=>fillGaps(s.text,kind)).join("<br>");
- if(kind=="hebrew")return `<h3>${tt("תרגום לעברית","Hebrew translation")}</h3><div dir="rtl" style="text-align:right">${t}</div>`;
- if(kind=="english")return `<h3>${tt("תרגום לאנגלית","English translation")}</h3><div dir="ltr" style="text-align:left">${t}</div>`;
+ if(kind=="hebrew")return `<h3>${tt("סיכום התעודה בעברית (לפי NaBuCCo)","Text summary in Hebrew (after NaBuCCo)")}</h3><div dir="rtl" style="text-align:right">${t}</div>`;
+ if(kind=="english")return `<h3>${tt("סיכום התעודה באנגלית (לפי NaBuCCo)","Text summary (after NaBuCCo)")}</h3><div dir="ltr" style="text-align:left">${t}</div>`;
  return `<h3>${tt("תעתיק אכדי","Akkadian transliteration")}</h3><div class="ltr translit">${t}</div>`}
 function srcBlocks(){return (LANG=="en"?["english","hebrew","translit"]:["hebrew","english","translit"]).map(srcPart).join("")}
 function ex1(){
@@ -181,7 +183,7 @@ function ex1(){
   `<button class="opt ${other?"on":""}" data-g="${g.n}" data-other="1">${tt("אחר…","Other…")}</button></div>`+
   (other||st["oth"+g.n]?`<input type="text" data-gt="${g.n}" placeholder="${tt("הניחוש שלכם","Your guess")}" value="${other?esc(st.g[g.n]):""}">`:"")+
   `<div class="opts conf"><span class="muted">${tt("ביטחון:","Confidence:")}</span>`+["גבוה","בינוני","נמוך"].map(c=>`<button class="opt small ${st.c[g.n]==c?"on":""}" data-c="${g.n}" data-o="${c}">${D(c)}</button>`).join("")+`</div>`+
-  (rv?`<div class="reveal"><b>${tt("התשובה","Answer")}: ${esc(D(g.answer))}</b>${st.g[g.n]?(st.g[g.n]==g.answer?tt(" · צדקתם"," · You got it"):tt(" · ניחשתם "," · You guessed ")+esc(D(st.g[g.n]))):""}<br>${esc(F(g,"explain"))}</div>`:"")+`</div>`}
+  (rv?`<div class="reveal"><b>${tt("התשובה","Answer")}: ${esc(D(g.answer))}</b>${st.g[g.n]?(st.g[g.n]==g.answer?tt(" · צדקתם"," · You got it"):tt(" · ניחשתם "," · You guessed ")+esc(D(st.g[g.n]))):""}<br>${akk(F(g,"explain"))}</div>`:"")+`</div>`}
  h+=`<div class="row"><button class="btn" id="send1">${tt("שליחה לחדר","Send to the room")}</button><span class="muted">${Object.keys(st.g).length}/${C.gaps.length} ${tt("מולאו","filled")}</span></div></div>`;
  // step B: room
  const L=latest("1");

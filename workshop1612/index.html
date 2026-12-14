@@ -62,6 +62,7 @@ svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-r
 .stat b{font-size:1.15rem;color:var(--rust)}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:.95rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 .toast.show{opacity:1}
+.lang{display:flex;gap:4px;float:inline-end;margin-top:4px}.lang button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px;font:600 .9rem Assistant,sans-serif;cursor:pointer;color:var(--ink)}.lang button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 .status{font-size:.8rem;color:var(--muted);text-align:center;margin-top:24px}
 select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:#fff;width:100%}
 /* presenter screen */
@@ -75,12 +76,13 @@ body.screen main,body.screen header{max-width:1400px}
 </head>
 <body>
 <header>
+  <div class="lang" id="lang"><button data-lang="he">עברית</button><button data-lang="en">English</button></div>
   <h1 id="title">טוען…</h1>
   <div class="sub" id="subtitle"></div>
 </header>
 <nav id="nav"><div class="in">
-  <button data-v="ex1" class="on">תרגיל 1 · משחק שאנון</button>
-  <button data-v="ex2">תרגיל 2 · הרשת</button>
+  <button data-v="ex1" class="on" id="nav1">תרגיל 1 · משחק שאנון</button>
+  <button data-v="ex2" id="nav2">תרגיל 2 · הרשת</button>
 </div></nav>
 <main id="main"></main>
 <div class="toast" id="toast"></div>
@@ -92,6 +94,14 @@ const P=new URLSearchParams(location.search);
 const SCREEN=P.has("screen");
 const LS="sadna1612:";
 let C=null, SRC="", RESP=[], view=localStorage.getItem(LS+"view")||"ex1";
+let LANG=(P.get("lang")||localStorage.getItem(LS+"lang")||"he")=="en"?"en":"he";
+const tt=(he,en)=>LANG=="en"?en:he;
+const F=(o,k)=>(LANG=="en"&&o[k+"_en"])?o[k+"_en"]:o[k];
+let TR={};
+const D=v=>(LANG=="en"&&TR[v])?TR[v]:v;
+function buildTR(){TR={"כן":"Yes","לא":"No","לא בטוח":"Not sure","פתוח":"Open","גבוה":"High","בינוני":"Medium","נמוך":"Low"};
+ for(const g of C.gaps){(g.options||[]).forEach((o,i)=>{if(g.options_en&&g.options_en[i])TR[o]=g.options_en[i]});if(g.answer_en)TR[g.answer]=g.answer_en}
+ for(const m of C.model)if(m.candidate_en)TR[m.candidate]=m.candidate_en}
 const sid=localStorage.getItem(LS+"sid")||(()=>{const s=Math.random().toString(36).slice(2,10);localStorage.setItem(LS+"sid",s);return s})();
 const st=JSON.parse(localStorage.getItem(LS+"state")||"{}");
 st.g=st.g||{};st.c=st.c||{};st.chat=st.chat||["","","","",""];st.d=st.d||{};st.why=st.why||{};
@@ -116,25 +126,25 @@ async function loadSheet(){
  const [s,src,g,m,cards,d]=await Promise.all(["settings","ex1_source","ex1_gaps","ex1_model","ex2_cards","ex2_decisions"].map(tab));
  return {settings:Object.fromEntries(s.map(r=>[r.key,r.value])),
   source:src.map(r=>({kind:r.kind,text:r.text})),
-  gaps:g.map(r=>({n:+r.n,label:r.label,options:split(r.options),answer:r.answer,explain:r.explain})),
-  model:m.map(r=>({question:r.question,candidate:r.candidate,prob:parseFloat(r.prob)||0})),
-  cards:cards.map(r=>({id:r.id,when:r.when,type:r.type,persons:split(r.persons)})),
-  decisions:d.map(r=>({id:r.id,question:r.question,names:split(r.names),hint:r.hint,answer:r.answer}))};
+  gaps:g.map(r=>({n:+r.n,label:r.label,options:split(r.options),answer:r.answer,explain:r.explain,label_en:r.label_en,options_en:split(r.options_en),answer_en:r.answer_en,explain_en:r.explain_en})),
+  model:m.map(r=>({question:r.question,candidate:r.candidate,prob:parseFloat(r.prob)||0,question_en:r.question_en,candidate_en:r.candidate_en})),
+  cards:cards.map(r=>({id:r.id,when:r.when,type:r.type,persons:split(r.persons),when_en:r.when_en,type_en:r.type_en,persons_en:split(r.persons_en)})),
+  decisions:d.map(r=>({id:r.id,question:r.question,names:split(r.names),hint:r.hint,answer:r.answer,question_en:r.question_en,hint_en:r.hint_en,answer_en:r.answer_en}))};
 }
 async function load(){
  try{const n=await loadSheet();if(!n.gaps.length)throw 0;C=n;SRC="live"}
  catch(e){if(!C){C=await (await fetch("content.json",{cache:"no-store"})).json();SRC="snapshot"}}
 }
-const S=k=>(C.settings[k]||"");
+const S=k=>((LANG=="en"&&C.settings[k+"_en"])||C.settings[k]||"");
 const yes=v=>/^(כן|yes|true|1)$/i.test(String(v).trim());
 
 /* ---------- room answers via Google Form ---------- */
 function formPost(){let u=S("form_url");if(!u)return null;return u.replace(/\/viewform.*$/,"/formResponse").replace(/\/edit.*$/,"/formResponse")}
 async function send(obj){
- const u=formPost(),e=S("form_entry");if(!u||!e){toast("נשמר במכשיר. ספירת החדר עוד לא הופעלה.");return}
+ const u=formPost(),e=S("form_entry");if(!u||!e){toast(tt("נשמר במכשיר. ספירת החדר עוד לא הופעלה.","Saved on this device. The room count is not active yet."));return}
  obj.room=S("room");obj.sid=sid;obj.t=Date.now();
  const body=new URLSearchParams();body.append(e.startsWith("entry.")?e:"entry."+e,JSON.stringify(obj));
- try{await fetch(u,{method:"POST",mode:"no-cors",body});toast("נשלח לחדר ✓")}catch(err){toast("השליחה נכשלה. נסו שוב.")}
+ try{await fetch(u,{method:"POST",mode:"no-cors",body});toast(tt("נשלח לחדר ✓","Sent to the room ✓"))}catch(err){toast(tt("השליחה נכשלה. נסו שוב.","Sending failed. Try again."))}
 }
 async function loadResp(){
  if(!S("form_url"))return;
@@ -144,8 +154,8 @@ async function loadResp(){
 }
 function latest(ex){const m={};for(const o of RESP)if(o.ex==ex&&(!m[o.sid]||m[o.sid].t<o.t))m[o.sid]=o;return Object.values(m)}
 function tally(list){const m={};for(const x of list)if(x)m[x]=(m[x]||0)+1;return Object.entries(m).sort((a,b)=>b[1]-a[1])}
-function bars(entries,total,hit){if(!total)return `<div class="muted">עוד אין תשובות.</div>`;
- return `<div class="bars">`+entries.map(([k,v])=>`<div class="bar ${hit&&k==hit?"hit":""}"><span>${esc(k)}</span><span class="t"><i style="width:${(100*v/total).toFixed(0)}%"></i></span><span class="v">${typeof v=="number"&&total==100?v.toFixed(1)+"%":v}</span></div>`).join("")+`</div>`}
+function bars(entries,total,hit){if(!total)return `<div class="muted">${tt("עוד אין תשובות.","No answers yet.")}</div>`;
+ return `<div class="bars">`+entries.map(([k,v])=>`<div class="bar ${hit&&k==hit?"hit":""}"><span>${esc(D(k))}</span><span class="t"><i style="width:${(100*v/total).toFixed(0)}%"></i></span><span class="v">${typeof v=="number"&&total==100?v.toFixed(1)+"%":v}</span></div>`).join("")+`</div>`}
 
 /* ---------- Exercise 1 ---------- */
 function fillGaps(text,mode){return esc(text).replace(/\[(\d)\]/g,(m,n)=>{const g=C.gaps.find(x=>x.n==n);
@@ -155,38 +165,38 @@ function fillGaps(text,mode){return esc(text).replace(/\[(\d)\]/g,(m,n)=>{const 
 function ex1(){
  const rv=yes(S("ex1_reveal"));
  let h=`<h2>${esc(S("ex1_title"))}</h2>
- <div class="box note"><b>מה זה משחק שאנון?</b><br>${esc(S("ex1_shannon"))}</div>
+ <div class="box note"><b>${tt("מה זה משחק שאנון?","What is Shannon's game?")}</b><br>${esc(S("ex1_shannon"))}</div>
  <div class="box src"><div class="muted">${esc(S("ex1_source_note"))}</div>
- <h3>תעתיק</h3><div class="ltr translit">${C.source.filter(s=>s.kind=="translit").map(s=>fillGaps(s.text,"translit")).join("<br>")}</div>
- <h3>סיכום באנגלית (NaBuCCo)</h3><div class="ltr">${C.source.filter(s=>s.kind=="english").map(s=>fillGaps(s.text,"english")).join("<br>")}</div>
- <h3>תרגום עברי</h3><div>${C.source.filter(s=>s.kind=="hebrew").map(s=>fillGaps(s.text,"hebrew")).join("<br>")}</div></div>
+ <h3>${tt("תעתיק","Transliteration")}</h3><div class="ltr translit">${C.source.filter(s=>s.kind=="translit").map(s=>fillGaps(s.text,"translit")).join("<br>")}</div>
+ <h3>${tt("סיכום באנגלית (NaBuCCo)","English summary (NaBuCCo)")}</h3><div class="ltr">${C.source.filter(s=>s.kind=="english").map(s=>fillGaps(s.text,"english")).join("<br>")}</div>
+ <h3>${tt("תרגום עברי","Hebrew translation")}</h3><div dir="rtl" style="text-align:right">${C.source.filter(s=>s.kind=="hebrew").map(s=>fillGaps(s.text,"hebrew")).join("<br>")}</div></div>
  <div class="box"><div class="step">${esc(S("ex1_stepA"))}</div>`;
  for(const g of C.gaps){const other=st.g[g.n]&&!g.options.includes(st.g[g.n]);
-  h+=`<div class="q"><b>[${g.n}] ${esc(g.label)}</b><div class="opts">`+
-  g.options.map(o=>`<button class="opt ${st.g[g.n]==o?"on":""}" data-g="${g.n}" data-o="${esc(o)}">${esc(o)}</button>`).join("")+
-  `<button class="opt ${other?"on":""}" data-g="${g.n}" data-other="1">אחר…</button></div>`+
-  (other||st["oth"+g.n]?`<input type="text" data-gt="${g.n}" placeholder="הניחוש שלכם" value="${other?esc(st.g[g.n]):""}">`:"")+
-  `<div class="opts conf"><span class="muted">ביטחון:</span>`+["גבוה","בינוני","נמוך"].map(c=>`<button class="opt small ${st.c[g.n]==c?"on":""}" data-c="${g.n}" data-o="${c}">${c}</button>`).join("")+`</div>`+
-  (rv?`<div class="reveal"><b>התשובה: ${esc(g.answer)}</b>${st.g[g.n]?(st.g[g.n]==g.answer?" · צדקתם":" · ניחשתם "+esc(st.g[g.n])):""}<br>${esc(g.explain)}</div>`:"")+`</div>`}
- h+=`<div class="row"><button class="btn" id="send1">שליחה לחדר</button><span class="muted">${Object.keys(st.g).length}/${C.gaps.length} מולאו</span></div></div>`;
+  h+=`<div class="q"><b>[${g.n}] ${esc(F(g,"label"))}</b><div class="opts">`+
+  g.options.map(o=>`<button class="opt ${st.g[g.n]==o?"on":""}" data-g="${g.n}" data-o="${esc(o)}">${esc(D(o))}</button>`).join("")+
+  `<button class="opt ${other?"on":""}" data-g="${g.n}" data-other="1">${tt("אחר…","Other…")}</button></div>`+
+  (other||st["oth"+g.n]?`<input type="text" data-gt="${g.n}" placeholder="${tt("הניחוש שלכם","Your guess")}" value="${other?esc(st.g[g.n]):""}">`:"")+
+  `<div class="opts conf"><span class="muted">${tt("ביטחון:","Confidence:")}</span>`+["גבוה","בינוני","נמוך"].map(c=>`<button class="opt small ${st.c[g.n]==c?"on":""}" data-c="${g.n}" data-o="${c}">${D(c)}</button>`).join("")+`</div>`+
+  (rv?`<div class="reveal"><b>${tt("התשובה","Answer")}: ${esc(D(g.answer))}</b>${st.g[g.n]?(st.g[g.n]==g.answer?tt(" · צדקתם"," · You got it"):tt(" · ניחשתם "," · You guessed ")+esc(D(st.g[g.n]))):""}<br>${esc(F(g,"explain"))}</div>`:"")+`</div>`}
+ h+=`<div class="row"><button class="btn" id="send1">${tt("שליחה לחדר","Send to the room")}</button><span class="muted">${Object.keys(st.g).length}/${C.gaps.length} ${tt("מולאו","filled")}</span></div></div>`;
  // step B: room
  const L=latest("1");
  h+=`<div class="box"><div class="step">${esc(S("ex1_stepB"))}</div>`;
- if(!S("form_url"))h+=`<div class="muted">ספירת החדר תופיע כאן כשהמנחה יפעיל אותה.</div>`;
- else{h+=`<div class="muted">${L.length} משתתפים שלחו.</div>`;
-  for(const g of C.gaps){const t=tally(L.map(o=>o.g&&o.g[g.n]));h+=`<h3>[${g.n}] ${esc(g.label)}</h3>`+bars(t,L.length,rv?g.answer:null)}}
+ if(!S("form_url"))h+=`<div class="muted">${tt("ספירת החדר תופיע כאן כשהמנחה יפעיל אותה.","The room count will appear here once the presenter turns it on.")}</div>`;
+ else{h+=`<div class="muted">${L.length} ${tt("משתתפים שלחו.","participants have sent.")}</div>`;
+  for(const g of C.gaps){const t=tally(L.map(o=>o.g&&o.g[g.n]));h+=`<h3>[${g.n}] ${esc(F(g,"label"))}</h3>`+bars(t,L.length,rv?g.answer:null)}}
  h+=`</div>`;
  // step C: chat + model
  h+=`<div class="box"><div class="step">${esc(S("ex1_stepC"))}</div>
  <div class="prompt ltr" id="prompt">${esc(S("ex1_prompt"))}</div>
- <div class="row" style="margin:8px 0"><button class="btn ghost" id="copy">העתקת השאלה</button></div>
- ${st.chat.map((v,i)=>`<div class="row" style="margin:4px 0"><span class="muted" style="width:5.5em">שיחה ${i+1}</span><input type="text" data-chat="${i}" value="${esc(v)}" style="flex:1" placeholder="מה ענה הצ'ט?"></div>`).join("")}
- <div class="row" style="margin-top:8px"><button class="btn alt" id="send1c">שליחת תשובות הצ'ט לחדר</button></div>`;
+ <div class="row" style="margin:8px 0"><button class="btn ghost" id="copy">${tt("העתקת השאלה","Copy the question")}</button></div>
+ ${st.chat.map((v,i)=>`<div class="row" style="margin:4px 0"><span class="muted" style="width:5.5em">${tt("שיחה","Chat")} ${i+1}</span><input type="text" data-chat="${i}" value="${esc(v)}" style="flex:1" placeholder="${tt("מה ענה הצ'ט?","What did the chat answer?")}"></div>`).join("")}
+ <div class="row" style="margin-top:8px"><button class="btn alt" id="send1c">${tt("שליחת תשובות הצ'ט לחדר","Send the chat answers to the room")}</button></div>`;
  if(S("form_url")){const ch=tally(L.flatMap(o=>(o.chat||[]).map(x=>normChat(x))));const n=ch.reduce((a,b)=>a+b[1],0);
-  h+=`<h3>מה ענו הצ'טים בחדר (${n} תשובות)</h3>`+bars(ch,n,rv?C.gaps[1]?.answer:null)}
- h+=`<h3>ומה רואה מודל פתוח מבפנים</h3><div class="muted">ההסתברות שהמודל Qwen2.5-1.5B נותן לכל אפשרות. חושב מראש.</div>`;
+  h+=`<h3>${tt("מה ענו הצ'טים בחדר","What the chats in the room answered")} (${n} ${tt("תשובות","answers")})</h3>`+bars(ch,n,rv?C.gaps[1]?.answer:null)}
+ h+=`<h3>${tt("ומה רואה מודל פתוח מבפנים","And what an open model sees inside")}</h3><div class="muted">${tt("ההסתברות שהמודל Qwen2.5-1.5B נותן לכל אפשרות. חושב מראש.","The probability that the Qwen2.5-1.5B model gives each option. Precomputed.")}</div>`;
  const qs=[...new Set(C.model.map(m=>m.question))];
- for(const q of qs){const e=C.model.filter(m=>m.question==q).map(m=>[m.candidate,m.prob]);h+=`<h3 dir="auto" style="text-align:right">${esc(q)}</h3>`+bars(e,100,rv?(q.includes("עיר")?C.gaps[3]?.answer:C.gaps[1]?.answer):null)}
+ for(const q of qs){const e=C.model.filter(m=>m.question==q).map(m=>[m.candidate,m.prob]);const qm=C.model.find(m=>m.question==q);h+=`<h3 dir="auto" style="text-align:${tt("right","left")}">${esc(F(qm,"question"))}</h3>`+bars(e,100,rv?(q.includes("עיר")?C.gaps[3]?.answer:C.gaps[1]?.answer):null)}
  h+=`<div class="box note" style="margin-top:14px">${esc(S("ex1_discussion"))}</div></div>`;
  return h;
 }
@@ -228,35 +238,35 @@ function netSVG(dec,removed,showNums,big){
  const adj=graph(mergeMap(dec),removed),B=betweenness(adj),W=big?900:(innerWidth<600?440:720),H=big?560:(innerWidth<600?560:480),p=layout(adj,W,H);
  const top=Object.entries(B).sort((a,b)=>b[1]-a[1]);const max=top[0]?top[0][1]:0;
  const merged=new Set(Object.values(mergeMap(dec)));
- let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="רשת האנשים">`;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tt("רשת האנשים","The network of people")}">`;
  for(const v of adj.keys())for(const w of adj.get(v))if(v<w)s+=`<line x1="${p[v].x}" y1="${p[v].y}" x2="${p[w].x}" y2="${p[w].y}" stroke="#B9B1A2" stroke-width="2"/>`;
  for(const v of adj.keys()){const b=B[v],r=7+(max?14*b/max:0),hot=showNums&&max&&b==max;
   s+=`<circle cx="${p[v].x}" cy="${p[v].y}" r="${r}" fill="${hot?"#8C2F1B":merged.has(v)?"#D9A441":"#2F5D62"}" stroke="#fff" stroke-width="2"/>`+
   `<text x="${p[v].x}" y="${p[v].y-r-5}" text-anchor="middle" font-size="${big?15:(innerWidth<600?14:13)}" font-family="Assistant,sans-serif" fill="#1C1B19" direction="ltr">${esc(short(v))}${merged.has(v)?" *":""}${showNums&&b?" · "+Math.round(b):""}</text>`}
  s+=`</svg>`;
- const stats=`<div class="stats"><span class="stat">רכיבי קשירות: <b>${components(adj)}</b></span><span class="stat">אנשים: <b>${adj.size}</b></span>`+
-  (showNums?`<span class="stat">הצומת המגשר: <b class="ltr">${esc(short(top[0][0]))}</b> (${Math.round(top[0][1])})</span>`+(top[1]?`<span class="stat">אחריו: <span class="ltr">${esc(short(top[1][0]))}</span> (${Math.round(top[1][1])})</span>`:""):"")+`</div>`;
- return stats+s+`<div class="muted">גודל העיגול = ציון Betweenness (כמה הצומת מגשר בין חלקי הרשת). צהוב * = אדם שאוחד מכמה רישומים.</div>`}
+ const stats=`<div class="stats"><span class="stat">${tt("רכיבי קשירות","Connected components")}: <b>${components(adj)}</b></span><span class="stat">${tt("אנשים","People")}: <b>${adj.size}</b></span>`+
+  (showNums?`<span class="stat">${tt("הצומת המגשר","Bridging node")}: <b class="ltr">${esc(short(top[0][0]))}</b> (${Math.round(top[0][1])})</span>`+(top[1]?`<span class="stat">${tt("אחריו","Next")}: <span class="ltr">${esc(short(top[1][0]))}</span> (${Math.round(top[1][1])})</span>`:""):"")+`</div>`;
+ return stats+s+`<div class="muted">${tt("גודל העיגול = ציון Betweenness (כמה הצומת מגשר בין חלקי הרשת). צהוב * = אדם שאוחד מכמה רישומים.","Circle size = Betweenness score (how much the node bridges between parts of the network). Yellow * = a person merged from several records.")}</div>`}
 function allPersons(){return [...new Set(C.cards.flatMap(c=>c.persons.map(pname)))]}
 function ex2(){
  const rv=yes(S("ex2_reveal")),rem=S("ex2_remove");
  let h=`<h2>${esc(S("ex2_title"))}</h2><div class="box note">${esc(S("ex2_intro"))}</div>
  <div class="box"><div class="step">${esc(S("ex2_step1"))}</div><div class="cards">`+
- C.cards.map(c=>`<div class="tab ${st.removed&&c.id==rem?"off":""}"><b class="ltr">${esc(c.id)}</b> · ${esc(c.when)}<div class="muted">${esc(c.type)}</div><ul>${c.persons.map(p=>`<li class="ltr" style="text-align:right">${esc(p)}</li>`).join("")}</ul></div>`).join("")+`</div></div>`;
+ C.cards.map(c=>`<div class="tab ${st.removed&&c.id==rem?"off":""}"><b class="ltr">${esc(c.id)}</b> · ${esc(F(c,"when"))}<div class="muted">${esc(F(c,"type"))}</div><ul>${(LANG=="en"&&c.persons_en&&c.persons_en.length?c.persons_en:c.persons).map(p=>`<li class="ltr" style="text-align:${tt("right","left")}">${esc(p)}</li>`).join("")}</ul></div>`).join("")+`</div></div>`;
  h+=`<div class="box"><div class="step">${esc(S("ex2_step2"))}</div>
- <select id="broker"><option value="">בחרו אדם…</option>${allPersons().map(p=>`<option ${st.broker==p?"selected":""} value="${esc(p)}">${esc(p)}</option>`).join("")}</select>
- <div class="row" style="margin-top:8px"><button class="btn" id="send2a" ${st.broker?"":"disabled"}>שליחה וחשיפת המספרים</button></div></div>`;
+ <select id="broker"><option value="">${tt("בחרו אדם…","Choose a person…")}</option>${allPersons().map(p=>`<option ${st.broker==p?"selected":""} value="${esc(p)}">${esc(p)}</option>`).join("")}</select>
+ <div class="row" style="margin-top:8px"><button class="btn" id="send2a" ${st.broker?"":"disabled"}>${tt("שליחה וחשיפת המספרים","Send and show the numbers")}</button></div></div>`;
  h+=`<div class="box"><div class="step">${esc(S("ex2_step3"))}</div>`;
- for(const d of C.decisions){h+=`<div class="q"><b>${esc(d.question)}</b><div class="muted">${esc(d.hint)}</div><div class="opts">`+
-  ["כן","לא","לא בטוח"].map(o=>`<button class="opt ${st.d[d.id]==o?"on":""}" data-d="${d.id}" data-o="${o}">${o}</button>`).join("")+`</div>
-  <input type="text" data-why="${d.id}" placeholder="נימוק במשפט אחד" value="${esc(st.why[d.id]||"")}">`+
-  (rv?`<div class="reveal"><b>הכרעת החוקרים: ${esc(d.answer)}</b></div>`:"")+`</div>`}
- h+=`<div class="row" style="margin-top:6px"><button class="btn" id="send2b">שליחת ההכרעות לחדר</button></div></div>`;
+ for(const d of C.decisions){h+=`<div class="q"><b>${esc(F(d,"question"))}</b><div class="muted">${esc(F(d,"hint"))}</div><div class="opts">`+
+  ["כן","לא","לא בטוח"].map(o=>`<button class="opt ${st.d[d.id]==o?"on":""}" data-d="${d.id}" data-o="${o}">${D(o)}</button>`).join("")+`</div>
+  <input type="text" data-why="${d.id}" placeholder="${tt("נימוק במשפט אחד","Your reason, in one sentence")}" value="${esc(st.why[d.id]||"")}">`+
+  (rv?`<div class="reveal"><b>${tt("הכרעת החוקרים","The researchers' decision")}: ${esc(F(d,"answer"))}</b></div>`:"")+`</div>`}
+ h+=`<div class="row" style="margin-top:6px"><button class="btn" id="send2b">${tt("שליחת ההכרעות לחדר","Send your decisions to the room")}</button></div></div>`;
  h+=`<div class="box"><div class="step">${esc(S("ex2_step4"))}</div>
- <div class="row" style="margin-bottom:8px"><button class="btn ${st.removed?"alt":"ghost"}" id="rm">${st.removed?"להחזיר את "+esc(rem):"להוציא את "+esc(rem)}</button></div>
+ <div class="row" style="margin-bottom:8px"><button class="btn ${st.removed?"alt":"ghost"}" id="rm">${st.removed?tt("להחזיר את ","Put back ")+esc(rem):tt("להוציא את ","Remove ")+esc(rem)}</button></div>
  <div id="net">${netSVG(st.d,st.removed?rem:null,!!st.shown)}</div></div>`;
- if(S("form_url")){const L=latest("2");h+=`<div class="box"><div class="step">החדר (${L.length} משתתפים)</div><h3>מי הצומת המגשר לדעת החדר?</h3>`+bars(tally(L.map(o=>o.broker&&short(o.broker))),L.filter(o=>o.broker).length);
-  for(const d of C.decisions){const t=tally(L.map(o=>o.d&&o.d[d.id]));h+=`<h3>${esc(d.question)}</h3>`+bars(t,L.filter(o=>o.d&&o.d[d.id]).length,rv?d.answer:null)}h+=`</div>`}
+ if(S("form_url")){const L=latest("2");h+=`<div class="box"><div class="step">${tt("החדר","The room")} (${L.length} ${tt("משתתפים","participants")})</div><h3>${tt("מי הצומת המגשר לדעת החדר?","Who is the bridging node, according to the room?")}</h3>`+bars(tally(L.map(o=>o.broker&&short(o.broker))),L.filter(o=>o.broker).length);
+  for(const d of C.decisions){const t=tally(L.map(o=>o.d&&o.d[d.id]));h+=`<h3>${esc(F(d,"question"))}</h3>`+bars(t,L.filter(o=>o.d&&o.d[d.id]).length,rv?d.answer:null)}h+=`</div>`}
  if(rv)h+=`<div class="box reveal">${esc(S("ex2_reveal_text"))}</div>`;
  return h}
 
@@ -264,32 +274,34 @@ function ex2(){
 function screen(){
  const url=location.href.split("?")[0];const L1=latest("1"),L2=latest("2");
  let qr="";try{const q=qrcode(0,"M");q.addData(url);q.make();qr=q.createSvgTag({cellSize:5,margin:2})}catch(e){}
- let h=`<div class="sgrid"><div class="box"><h2>היכנסו מהטלפון או מהלפטופ</h2><div id="qr">${qr}</div><div class="ltr" style="font-size:1.1rem;margin-top:8px">${esc(url)}</div>
- <div class="muted" style="margin-top:6px">חדר: ${esc(S("room"))} · תוכן: ${SRC=="live"?"מהגיליון":"עותק שמור"} · ${S("form_url")?"ספירה פעילה":"ספירה כבויה"}</div></div>
- <div class="box"><h2>תרגיל 1: החדר (${L1.length})</h2>`;
- for(const g of C.gaps)h+=`<h3>[${g.n}] ${esc(g.label)}</h3>`+bars(tally(L1.map(o=>o.g&&o.g[g.n])),L1.length,yes(S("ex1_reveal"))?g.answer:null);
- const ch=tally(L1.flatMap(o=>(o.chat||[]).map(normChat)));h+=`<h3>הצ'טים ענו (${ch.reduce((a,b)=>a+b[1],0)})</h3>`+bars(ch,ch.reduce((a,b)=>a+b[1],0));
- h+=`</div><div class="box"><h2>תרגיל 2: הכרעות החדר (${L2.length})</h2><h3>מי הצומת המגשר?</h3>`+bars(tally(L2.map(o=>o.broker&&short(o.broker))),L2.filter(o=>o.broker).length);
- const maj={};for(const d of C.decisions){const t=tally(L2.map(o=>o.d&&o.d[d.id]));maj[d.id]=t[0]?t[0][0]:"לא";h+=`<h3>${esc(d.question)}</h3>`+bars(t,L2.filter(o=>o.d&&o.d[d.id]).length,yes(S("ex2_reveal"))?d.answer:null)}
- h+=`</div><div class="box"><h2>הרשת לפי רוב החדר</h2>${netSVG(maj,null,true,true)}</div></div>`;
+ let h=`<div class="sgrid"><div class="box"><h2>${tt("היכנסו מהטלפון או מהלפטופ","Join from your phone or laptop")}</h2><div id="qr">${qr}</div><div class="ltr" style="font-size:1.1rem;margin-top:8px">${esc(url)}</div>
+ <div class="muted" style="margin-top:6px">${tt("חדר","Room")}: ${esc(S("room"))} · ${tt("תוכן","Content")}: ${SRC=="live"?tt("מהגיליון","from the sheet"):tt("עותק שמור","saved copy")} · ${S("form_url")?tt("ספירה פעילה","count active"):tt("ספירה כבויה","count off")}</div></div>
+ <div class="box"><h2>${tt("תרגיל 1: החדר","Exercise 1: the room")} (${L1.length})</h2>`;
+ for(const g of C.gaps)h+=`<h3>[${g.n}] ${esc(F(g,"label"))}</h3>`+bars(tally(L1.map(o=>o.g&&o.g[g.n])),L1.length,yes(S("ex1_reveal"))?g.answer:null);
+ const ch=tally(L1.flatMap(o=>(o.chat||[]).map(normChat)));h+=`<h3>${tt("הצ'טים ענו","The chats answered")} (${ch.reduce((a,b)=>a+b[1],0)})</h3>`+bars(ch,ch.reduce((a,b)=>a+b[1],0));
+ h+=`</div><div class="box"><h2>${tt("תרגיל 2: הכרעות החדר","Exercise 2: the room's decisions")} (${L2.length})</h2><h3>${tt("מי הצומת המגשר?","Who is the bridging node?")}</h3>`+bars(tally(L2.map(o=>o.broker&&short(o.broker))),L2.filter(o=>o.broker).length);
+ const maj={};for(const d of C.decisions){const t=tally(L2.map(o=>o.d&&o.d[d.id]));maj[d.id]=t[0]?t[0][0]:"לא";h+=`<h3>${esc(F(d,"question"))}</h3>`+bars(t,L2.filter(o=>o.d&&o.d[d.id]).length,yes(S("ex2_reveal"))?d.answer:null)}
+ h+=`</div><div class="box"><h2>${tt("הרשת לפי רוב החדר","The network by room majority")}</h2>${netSVG(maj,null,true,true)}</div></div>`;
  return h}
 
 /* ---------- render & events ---------- */
 function render(){
- document.title=S("title")+" · תרגילים";$("#title").textContent=S("title");$("#subtitle").textContent=S("subtitle");
+ buildTR();document.documentElement.lang=LANG;document.documentElement.dir=tt("rtl","ltr");document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang==LANG));$("#nav1").textContent=tt("תרגיל 1 · משחק שאנון","Exercise 1 · Shannon's game");$("#nav2").textContent=tt("תרגיל 2 · הרשת","Exercise 2 · The network");
+ document.title=S("title")+tt(" · תרגילים"," · Exercises");$("#title").textContent=S("title");$("#subtitle").textContent=S("subtitle");
  const y=scrollY;
  if(SCREEN){document.body.classList.add("screen");$("#nav").style.display="none";$("#main").innerHTML=screen()}
  else{document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==view));
-  $("#main").innerHTML=(view=="ex1"?ex1():ex2())+`<div class="status">${esc(S("sources"))}<br>${SRC=="live"?"התוכן מתעדכן מהגיליון":"עותק שמור של התוכן"}</div>`}
+  $("#main").innerHTML=(view=="ex1"?ex1():ex2())+`<div class="status">${esc(S("sources"))}<br>${SRC=="live"?tt("התוכן מתעדכן מהגיליון","Content updates from the sheet"):tt("עותק שמור של התוכן","Saved copy of the content")}</div>`}
  scrollTo(0,y)}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.lang){LANG=b.dataset.lang;localStorage.setItem(LS+"lang",LANG);render();return}
  if(b.closest("nav")){view=b.dataset.v;localStorage.setItem(LS+"view",view);render();scrollTo(0,0);return}
  if(b.dataset.g){if(b.dataset.other){st["oth"+b.dataset.g]=1;delete st.g[b.dataset.g]}else{st.g[b.dataset.g]=b.dataset.o;delete st["oth"+b.dataset.g]}save();render();return}
  if(b.dataset.c){st.c[b.dataset.c]=b.dataset.o;save();render();return}
  if(b.dataset.d){st.d[b.dataset.d]=b.dataset.o;save();render();return}
  if(b.id=="send1"){send({ex:"1",g:st.g,c:st.c,chat:st.chat});loadResp().then(render);return}
  if(b.id=="send1c"){send({ex:"1",g:st.g,c:st.c,chat:st.chat});loadResp().then(render);return}
- if(b.id=="copy"){navigator.clipboard?.writeText(S("ex1_prompt")).then(()=>toast("השאלה הועתקה"),()=>toast("סמנו והעתיקו ידנית"));return}
+ if(b.id=="copy"){navigator.clipboard?.writeText(S("ex1_prompt")).then(()=>toast(tt("השאלה הועתקה","Question copied")),()=>toast(tt("סמנו והעתיקו ידנית","Select and copy it by hand")));return}
  if(b.id=="send2a"){st.shown=1;save();send({ex:"2",broker:st.broker,d:st.d,why:st.why});render();return}
  if(b.id=="send2b"){send({ex:"2",broker:st.broker,d:st.d,why:st.why});loadResp().then(render);return}
  if(b.id=="rm"){st.removed=!st.removed;save();render();return}

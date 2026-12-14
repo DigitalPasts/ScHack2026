@@ -5,7 +5,7 @@
   "subtitle": "סדנת היסטוריה חישובית · מכון ון ליר · 16.12.2026",
   "ex1_title": "תרגיל 1: משחק שאנון על שטר חוב מאל-יהודו",
   "ex1_shannon": "ב-1951 נתן קלוד שאנון לנבדקים טקסט באנגלית, וביקש מהם לנחש את האות הבאה. לפי מספר הניחושים הוא מדד כמה הטקסט צפוי. מודל שפה מתאמן על אותו משחק בדיוק: הוא מנחש את המילה הבאה במיליארדי משפטים ומשתפר מכל טעות. היום אתם המודל.",
-  "ex1_source_note": "CUSAS 28 4, שטר חוב על שעורה. אל-יהודו (\"עיר יהודה\"), בבל, 550 לפנה\"ס. Pearce & Wunsch 2014.",
+  "ex1_source_note": "CUSAS 28 4, שטר חוב. אל-יהודו (\"עיר יהודה\"), בבל, 550 לפנה\"ס. Pearce & Wunsch 2014.",
   "ex1_stepA": "שלב א (3 דקות): השלימו את חמשת החסרים, וסמנו כמה אתם בטוחים בכל ניחוש.",
   "ex1_stepB": "שלב ב (3 דקות): כך ענה החדר. איפה הסכמנו? איפה התפזרנו?",
   "ex1_stepC": "שלב ג (4 דקות): פתחו צ'ט (ChatGPT, Claude או Gemini). הדביקו את השאלה בחמש שיחות חדשות, ורשמו כאן מה ענה המודל בכל פעם.",
@@ -29,7 +29,7 @@
   "subtitle_en": "Computational History Workshop · Van Leer Institute · 16.12.2026",
   "ex1_title_en": "Exercise 1: Shannon's game on a promissory note from Āl-Yāhūdu",
   "ex1_shannon_en": "In 1951 Claude Shannon gave people an English text and asked them to guess the next letter. From the number of guesses he measured how predictable the text is. A language model trains on exactly this game: it guesses the next word in billions of sentences and improves with every mistake. Today you are the model.",
-  "ex1_source_note_en": "CUSAS 28 4, promissory note for barley. Āl-Yāhūdu (\"Judah-town\"), Babylonia, 550 BCE. Pearce & Wunsch 2014.",
+  "ex1_source_note_en": "CUSAS 28 4, promissory note. Āl-Yāhūdu (\"Judah-town\"), Babylonia, 550 BCE. Pearce & Wunsch 2014.",
   "ex1_stepA_en": "Step A (3 min): Fill in the five gaps, and mark how confident you are in each guess.",
   "ex1_stepB_en": "Step B (3 min): This is how the room answered. Where did we agree? Where did we scatter?",
   "ex1_stepC_en": "Step C (4 min): Open a chat (ChatGPT, Claude or Gemini). Paste the question into five new conversations, and record what the model answered each time.",
@@ -45,12 +45,20 @@
  },
  "source": [
   {
+   "kind": "hebrew",
+   "text": "[1]: 7 כור 2 פאן 3 סאה (כ-1,350 ליטר, בערך 850 ק\"ג), נכסו של [2]-שר-אצר בן נובאיה, (חוב) על צדקיהו בן שלים. בחודש [3] ימסור אותה בשער הגורן (מקום איסוף היבול). על כל כור יוסיף פאן אחד (תוספת של 20%: 36 ליטר על כל 180 ליטר, כ-270 ליטר בסך הכול). אותה קיבל כזרע, ויחזיר אותה מיבול שדהו. עדים; הסופר: נבו-נאצר בן נבו-זר-איקישה. [4], חודש כסלו, יום 16, שנה 6 של [5], מלך בבל (12 בדצמבר 550 לפנה\"ס)."
+  },
+  {
+   "kind": "english",
+   "text": "[1]: 7 kor 2 pān 3 sūt (about 1,350 litres, roughly 850 kg), property of [2]-šarra-uṣur son of Nubāya, owed by Ṣidqī-Yāw son of Šillem. In the month of [3] he will deliver it at the gate of the threshing floor (the harvest collection point). For each kor he will add one pān (a 20% surplus: 36 litres on every 180 litres, about 270 litres in all). He received it as seed and will repay it from the yield of his field. Witnesses; the scribe: Nabû-nāṣir son of Nabû-zēra-iqīša. [4], month Kislīmu, day 16, year 6 of [5], king of Babylon (12 December 550 BCE)."
+  },
+  {
    "kind": "translit",
    "text": "1. 7 GUR 2 (PI) 3 BÁN [1]"
   },
   {
    "kind": "translit",
-   "text": "2. šá m.d[2]-LUGAL-URÙ A-šú šá mnu-ba-a-a"
+   "text": "2. šá md[2]-LUGAL-URÙ A-šú šá mnu-ba-a-a"
   },
   {
    "kind": "translit",
@@ -62,19 +70,11 @@
   },
   {
    "kind": "translit",
-   "text": "… LÚ.UMBISAG mdAG-URÙ A-šú šá mdAG-NUMUN-BA-šá"
+   "text": "… LÚ.UMBISAG mdAG-PAP A-šú šá mdAG-NUMUN-BA-šá"
   },
   {
    "kind": "translit",
    "text": "[4] ITI.GAN UD.16.KAM MU.6.KAM [5] LUGAL TIN.TIR.KI"
-  },
-  {
-   "kind": "english",
-   "text": "Promissory note for barley. B owes barley (7;2.3 kor) to A … he will deliver it at the entrance to the harvest collection point (ina bāb kalakki) in the 3rd month … The debtor undertakes to pay the capital amount and a 20% surplus. Scribe: Nabû-uṣur/Nabû-zēru-iqīša. A = [2]-šarru-uṣur/Nubāya; B = Ṣidqī-Yāw/Šillem."
-  },
-  {
-   "kind": "hebrew",
-   "text": "7 כור 2 פאן 3 סאה של [1], נכסו של [2]-שר-אצר בן נובאיה, על צדקיהו בן שלים. בחודש [3] ימסור אותה בשער הגורן, ועל כל כור יוסיף 2 פאן. עדים; הסופר: נבו-אצר בן נבו-זר-איקישה. [4], כסלו, יום 16, שנה 6 של [5], מלך בבל."
   }
  ],
  "gaps": [
@@ -89,7 +89,7 @@
     "צמר"
    ],
    "answer": "שעורה",
-   "explain": "SE.BAR. אותו מוצר חוזר בסיכום: Promissory note for barley.",
+   "explain": "ŠE.BAR, שעורה. החוב נפרע בשער הגורן בזמן הקציר, וזה מוצר שנמדד בכור, פאן וסאה.",
    "label_en": "What is the debt for?",
    "options_en": [
     "barley",
@@ -99,7 +99,7 @@
     "wool"
    ],
    "answer_en": "barley",
-   "explain_en": "ŠE.BAR. The same commodity recurs in the summary: Promissory note for barley."
+   "explain_en": "ŠE.BAR, barley. The debt is repaid at the threshing floor at harvest, and the commodity is measured in kor, pān and sūt."
   },
   {
    "n": 2,
@@ -137,7 +137,7 @@
     "אב"
    ],
    "answer": "סיון",
-   "explain": "SIG4, החודש השלישי, זמן קציר השעורה.",
+   "explain": "ITI.SIG4, סיון, החודש השלישי (בערך מאי-יוני), זמן קציר השעורה. כחצי שנה אחרי כתיבת הלוח בכסלו.",
    "label_en": "In which month will he deliver?",
    "options_en": [
     "Nisannu",
@@ -147,7 +147,7 @@
     "Abu"
    ],
    "answer_en": "Simānu",
-   "explain_en": "SIG4, the third month, the barley harvest."
+   "explain_en": "ITI.SIG4, Simānu, the third month (roughly May-June), the barley harvest. About half a year after the tablet was written in Kislīmu."
   },
   {
    "n": 4,
@@ -161,7 +161,7 @@
     "אל-יהודו"
    ],
    "answer": "אל-יהודו",
-   "explain": "URU šá LÚ.ia-a-hu-du-a-a, \"עיר היהודאים\".",
+   "explain": "URU ia-a-hu-du, \"עיר יהודה\". בלוח המוקדם ביותר (572 לפנה\"ס) כתוב עוד URU šá LÚ.ia-a-hu-du-a-a, \"עיר היהודאים\"; מ-561 לפנה\"ס השם הוא כבר עיר יהודה (Pearce 2015).",
    "label_en": "Where was the tablet written?",
    "options_en": [
     "Babylon",
@@ -172,7 +172,7 @@
     "Āl-Yāhūdu"
    ],
    "answer_en": "Āl-Yāhūdu",
-   "explain_en": "URU šá LÚ.ia-a-hu-du-a-a, \"town of the Judeans\"."
+   "explain_en": "URU ia-a-hu-du, \"Judah-town\". The earliest tablet (572 BCE) still writes URU šá LÚ.ia-a-hu-du-a-a, \"town of the Judeans\"; from 561 BCE it is Judah-town (Pearce 2015)."
   },
   {
    "n": 5,
@@ -185,7 +185,7 @@
     "נריגליסר"
    ],
    "answer": "נבונאיד",
-   "explain": "שנה 6 של נבונאיד, 550 לפנה\"ס (Pearce כותבת שנה 5).",
+   "explain": "שנה 6 של נבונאיד, כסלו, יום 16: 12 בדצמבר 550 לפנה\"ס.",
    "label_en": "Which king dates the tablet?",
    "options_en": [
     "Nebuchadnezzar",
@@ -195,7 +195,7 @@
     "Neriglissar"
    ],
    "answer_en": "Nabonidus",
-   "explain_en": "Year 6 of Nabonidus, 550 BCE (Pearce has year 5)."
+   "explain_en": "Year 6 of Nabonidus, Kislīmu, day 16: 12 December 550 BCE."
   }
  ],
  "model": [

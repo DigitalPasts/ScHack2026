@@ -160,16 +160,20 @@ function bars(entries,total,hit){if(!total)return `<div class="muted">${tt("עו
 /* ---------- Exercise 1 ---------- */
 function fillGaps(text,mode){return esc(text).replace(/\[(\d)\]/g,(m,n)=>{const g=C.gaps.find(x=>x.n==n);
  const rv=yes(S("ex1_reveal"));let v=rv?g?.answer:(st.g[n]||"");
- if(mode=="translit"||mode=="english")v=rv&&g?"["+n+"]":"";
+ if(mode=="english"&&v)v=TR[v]||v;
+ if(mode=="translit")v=rv&&g?"["+n+"]":"";
  return `<span class="gap ${rv?"ok":""}">${v?esc(v):"["+n+"]"}</span>`})}
+function srcPart(kind){const t=C.source.filter(s=>s.kind==kind).map(s=>fillGaps(s.text,kind)).join("<br>");
+ if(kind=="hebrew")return `<h3>${tt("תרגום לעברית","Hebrew translation")}</h3><div dir="rtl" style="text-align:right">${t}</div>`;
+ if(kind=="english")return `<h3>${tt("תרגום לאנגלית","English translation")}</h3><div dir="ltr" style="text-align:left">${t}</div>`;
+ return `<h3>${tt("תעתיק אכדי","Akkadian transliteration")}</h3><div class="ltr translit">${t}</div>`}
+function srcBlocks(){return (LANG=="en"?["english","hebrew","translit"]:["hebrew","english","translit"]).map(srcPart).join("")}
 function ex1(){
  const rv=yes(S("ex1_reveal"));
  let h=`<h2>${esc(S("ex1_title"))}</h2>
  <div class="box note"><b>${tt("מה זה משחק שאנון?","What is Shannon's game?")}</b><br>${esc(S("ex1_shannon"))}</div>
  <div class="box src"><div class="muted">${esc(S("ex1_source_note"))}</div>
- <h3>${tt("תעתיק","Transliteration")}</h3><div class="ltr translit">${C.source.filter(s=>s.kind=="translit").map(s=>fillGaps(s.text,"translit")).join("<br>")}</div>
- <h3>${tt("סיכום באנגלית (NaBuCCo)","English summary (NaBuCCo)")}</h3><div class="ltr">${C.source.filter(s=>s.kind=="english").map(s=>fillGaps(s.text,"english")).join("<br>")}</div>
- <h3>${tt("תרגום עברי","Hebrew translation")}</h3><div dir="rtl" style="text-align:right">${C.source.filter(s=>s.kind=="hebrew").map(s=>fillGaps(s.text,"hebrew")).join("<br>")}</div></div>
+ ${srcBlocks()}</div>
  <div class="box"><div class="step">${esc(S("ex1_stepA"))}</div>`;
  for(const g of C.gaps){const other=st.g[g.n]&&!g.options.includes(st.g[g.n]);
   h+=`<div class="q"><b>[${g.n}] ${esc(F(g,"label"))}</b><div class="opts">`+

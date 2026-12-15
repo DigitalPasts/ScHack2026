@@ -410,7 +410,7 @@ function screen2(){
  const avg=LQ.length?(LQ.reduce((s,o)=>s+(o.okT||0),0)/LQ.length):0;
  let h=`<div class="sgrid"><div class="box"><h2>${tt("היכנסו מהטלפון או מהלפטופ","Join from your phone or laptop")}</h2><div id="qr">${qr}</div><div class="ltr" style="font-size:1.1rem;margin-top:8px">${esc(url)}</div>
  <div class="muted" style="margin-top:6px">${tt("חדר","Room")}: ${esc(S("room"))} · ${S("form_url")?tt("ספירה פעילה","count active"):tt("ספירה כבויה","count off")}</div></div>
- <div class="box"><h2>${tt("החדר נגד המכונה","The room against the machine")}</h2><div class="vs"><div><span>${tt("החדר (ממוצע)","The room (average)")}</span><b>${avg.toFixed(1)}/${nT}</b></div><div><span>${tt("המכונה","The machine")}</span><b>${mT}/${nT}</b></div></div>
+ <div class="box"><h2>${tt("החדר נגד המכונה","The room against the machine")}</h2><div class="vs"><div><span>${tt("החדר (ממוצע)","The room (average)")}</span><b>${avg.toFixed(1)}/${nT}</b></div><div><span>${tt("המכונה","The machine")}</span><b>${SHOWANS?mT+"/"+nT:"?/"+nT}</b></div></div>
  <div class="muted">${tt("תשובות נכונות בשאלות על הלוח","Right answers on the tablet questions")} · ${LQ.length} ${tt("משתתפים","players")}</div>
  <h3>${tt("טבלת המובילים","Leaderboard")}</h3><ol class="lb">${lb.map(o=>`<li><span>${esc(o.nick)}</span><b>${o.score}</b></li>`).join("")||`<div class="muted">${tt("עוד אין תוצאות.","No results yet.")}</div>`}</ol></div>
  <div class="box"><h2>${tt("כמה מהחדר צדקו, שאלה אחר שאלה","How much of the room was right, question by question")}</h2>

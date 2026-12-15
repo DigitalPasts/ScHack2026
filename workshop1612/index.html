@@ -23,6 +23,8 @@ nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 main{max-width:860px;margin:auto;padding:8px 12px 60px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
 .note{border-inline-start:4px solid var(--gold)}
+.why{background:#FBF4E4;border:1px solid #E6D3A6;border-inline-start:4px solid var(--gold)}
+.lesson{background:#E4EFEC;border:1px solid #B7D0CB;border-inline-start:4px solid #2F6F62}
 .step{font-weight:700;color:var(--teal)}
 .src{font-size:.95rem}
 .ltr{direction:ltr;text-align:left;unicode-bidi:isolate}
@@ -173,6 +175,7 @@ function srcBlocks(){return (LANG=="en"?["english","hebrew","translit"]:["hebrew
 function ex1(){
  const rv=yes(S("ex1_reveal"));
  let h=`<h2>${esc(S("ex1_title"))}</h2>
+ ${S("ex1_why")?`<div class="box why"><b>${tt("למה התרגיל הזה, ומה עושים בו?","Why this exercise, and what will you do?")}</b><br>${esc(S("ex1_why"))}</div>`:""}
  <div class="box note"><b>${tt("מה זה משחק שאנון?","What is Shannon's game?")}</b><br>${esc(S("ex1_shannon"))}</div>
  <div class="box src"><div class="muted">${esc(S("ex1_source_note"))}</div>
  ${srcBlocks()}</div>
@@ -204,6 +207,7 @@ function ex1(){
  const qs=[...new Set(C.model.map(m=>m.question))];
  for(const q of qs){const e=C.model.filter(m=>m.question==q).map(m=>[m.candidate,m.prob]);const qm=C.model.find(m=>m.question==q);h+=`<h3 dir="auto" style="text-align:${tt("right","left")}">${esc(F(qm,"question"))}</h3>`+bars(e,100,rv?(q.includes("עיר")?C.gaps[3]?.answer:C.gaps[1]?.answer):null)}
  h+=`<div class="box note" style="margin-top:14px">${esc(S("ex1_discussion"))}</div></div>`;
+ h+=`${rv&&S("ex1_lesson")?`<div class="box lesson">${esc(S("ex1_lesson")).replace(/^([^:]+:)/,"<b>$1</b>")}</div>`:""}`;
  return h;
 }
 const CHAT_MAP={bel:"בל",bēl:"בל",nabu:"נבו","nabû":"נבו",marduk:"מרדוך",shamash:"שמש","šamaš":"שמש",nergal:"נרגל",yahu:"יהו","yāhû":"יהו",yahweh:"יהו",yaw:"יהו","yāw":"יהו",yhwh:"יהו",yah:"יהו",sin:"סין",ea:"אאה"};
@@ -256,7 +260,7 @@ function netSVG(dec,removed,showNums,big){
 function allPersons(){return [...new Set(C.cards.flatMap(c=>c.persons.map(pname)))]}
 function ex2(){
  const rv=yes(S("ex2_reveal")),rem=S("ex2_remove");
- let h=`<h2>${esc(S("ex2_title"))}</h2><div class="box note">${esc(S("ex2_intro"))}</div>
+ let h=`<h2>${esc(S("ex2_title"))}</h2>${S("ex2_why")?`<div class="box why"><b>${tt("למה התרגיל הזה, ומה עושים בו?","Why this exercise, and what will you do?")}</b><br>${esc(S("ex2_why"))}</div>`:""}<div class="box note">${esc(S("ex2_intro"))}</div>
  <div class="box"><div class="step">${esc(S("ex2_step1"))}</div><div class="cards">`+
  C.cards.map(c=>`<div class="tab ${st.removed&&c.id==rem?"off":""}"><b class="ltr">${esc(c.id)}</b> · ${esc(F(c,"when"))}<div class="muted">${esc(F(c,"type"))}</div><ul>${(LANG=="en"&&c.persons_en&&c.persons_en.length?c.persons_en:c.persons).map(p=>`<li class="ltr" style="text-align:${tt("right","left")}">${esc(p)}</li>`).join("")}</ul></div>`).join("")+`</div></div>`;
  h+=`<div class="box"><div class="step">${esc(S("ex2_step2"))}</div>
@@ -274,6 +278,7 @@ function ex2(){
  if(S("form_url")){const L=latest("2");h+=`<div class="box"><div class="step">${tt("החדר","The room")} (${L.length} ${tt("משתתפים","participants")})</div><h3>${tt("מי הצומת המגשר לדעת החדר?","Who is the bridging node, according to the room?")}</h3>`+bars(tally(L.map(o=>o.broker&&short(o.broker))),L.filter(o=>o.broker).length);
   for(const d of C.decisions){const t=tally(L.map(o=>o.d&&o.d[d.id]));h+=`<h3>${esc(F(d,"question"))}</h3>`+bars(t,L.filter(o=>o.d&&o.d[d.id]).length,rv?d.answer:null)}h+=`</div>`}
  if(rv)h+=`<div class="box reveal">${esc(S("ex2_reveal_text"))}</div>`;
+ h+=`${rv&&S("ex2_lesson")?`<div class="box lesson">${esc(S("ex2_lesson")).replace(/^([^:]+:)/,"<b>$1</b>")}</div>`:""}`;
  return h}
 
 /* ---------- presenter screen ---------- */

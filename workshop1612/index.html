@@ -23,6 +23,8 @@ nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 main{max-width:860px;margin:auto;padding:8px 12px 60px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
 .note{border-inline-start:4px solid var(--gold)}
+.why{background:#FBF4E4;border:1px solid #E6D3A6;border-inline-start:4px solid var(--gold)}
+.lesson{background:#E4EFEC;border:1px solid #B7D0CB;border-inline-start:4px solid #2F6F62}
 .step{font-weight:700;color:var(--teal)}
 .src{font-size:.95rem}
 .ltr{direction:ltr;text-align:left;unicode-bidi:isolate}
@@ -66,6 +68,19 @@ svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-r
 .lang{display:flex;gap:4px;float:inline-end;margin-top:4px}.lang button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px;font:600 .9rem Assistant,sans-serif;cursor:pointer;color:var(--ink)}.lang button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 .status{font-size:.8rem;color:var(--muted);text-align:center;margin-top:24px}
 select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:#fff;width:100%}
+.qbar{height:8px;background:#E7E1D4;border-radius:6px;overflow:hidden;margin:8px 0}.qbar i{display:block;height:100%;background:var(--rust);transition:width .25s linear}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.qopt{font:700 1.05rem Assistant,sans-serif;color:#fff;border:0;border-radius:12px;padding:16px 10px;cursor:pointer;min-height:64px}
+.qopt.c0{background:#8C2F1B}.qopt.c1{background:#2F5D62}.qopt.c2{background:#B07A1E}.qopt.c3{background:#4B4A7A}
+.qopt:disabled{opacity:.35;cursor:default}.qopt.ok{opacity:1;outline:4px solid #1E7B4F}.qopt.bad{opacity:.8;outline:4px dashed #222}
+.qkind{font-size:.8rem;border-radius:999px;padding:2px 10px;background:#E4EFEC}.qkind.model{background:#F3E2DA}
+.qfb{margin-top:12px;border-radius:10px;padding:10px 12px}.qfb.ok{background:#E2F0E7}.qfb.bad{background:#F6E4DE}.mach{margin-top:4px}
+.mission{background:#FBF4E4;border:1px solid #E6D3A6}
+.tstatus{font-weight:700;margin-bottom:6px}.tstatus.ok{color:#1E7B4F}.tstatus.no{color:var(--rust)}
+textarea{font:inherit;width:100%;border:1px solid var(--line);border-radius:10px;padding:8px}
+.vs{display:flex;gap:16px;margin:8px 0}.vs div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.vs span{display:block;color:var(--muted)}.vs b{font-size:2.2rem;color:var(--rust)}
+.lb{padding-inline-start:22px}.lb li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:3px 0}
+.tt{width:100%;border-collapse:collapse;font-size:.9rem}.tt td,.tt th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:start;vertical-align:top}
 /* presenter screen */
 body.screen{font-size:20px}
 body.screen main,body.screen header{max-width:1400px}
@@ -82,8 +97,10 @@ body.screen main,body.screen header{max-width:1400px}
   <div class="sub" id="subtitle"></div>
 </header>
 <nav id="nav"><div class="in">
-  <button data-v="ex1" class="on" id="nav1">תרגיל 1 · משחק שאנון</button>
-  <button data-v="ex2" id="nav2">תרגיל 2 · הרשת</button>
+  <button data-v="quiz" class="on" id="navq">תרגיל 1 · החדר נגד המכונה</button>
+  <button data-v="team" id="navt">תרגיל 2 · הנדסו את הצומת</button>
+  <button data-v="ex1" id="nav1" class="classic">משחק שאנון</button>
+  <button data-v="ex2" id="nav2" class="classic">הרשת</button>
 </div></nav>
 <main id="main"></main>
 <div class="toast" id="toast"></div>
@@ -94,7 +111,9 @@ const SHEET_ID="137qmi4UhaQvc3yXG1HUc8RxVFxu65UvCYB8mfotDdAo";
 const P=new URLSearchParams(location.search);
 const SCREEN=P.has("screen");
 const LS="sadna1612:";
-let C=null, SRC="", RESP=[], view=localStorage.getItem(LS+"view")||"ex1";
+const CLASSIC=P.has("classic");
+let C=null, SRC="", RESP=[], view=localStorage.getItem(LS+"view")||"quiz";
+if(!CLASSIC&&(view=="ex1"||view=="ex2"))view="quiz";
 let LANG=(P.get("lang")||localStorage.getItem(LS+"lang")||"he")=="en"?"en":"he";
 const tt=(he,en)=>LANG=="en"?en:he;
 const F=(o,k)=>(LANG=="en"&&o[k+"_en"])?o[k+"_en"]:o[k];
@@ -125,7 +144,8 @@ async function tab(name){
 const split=s=>String(s||"").split(";").map(x=>x.trim()).filter(Boolean);
 async function loadSheet(){
  const [s,src,g,m,cards,d]=await Promise.all(["settings","ex1_source","ex1_gaps","ex1_model","ex2_cards","ex2_decisions"].map(tab));
- return {settings:Object.fromEntries(s.map(r=>[r.key,r.value])),
+ let qz=[];try{qz=(await tab("quiz")).map(r=>({n:+r.n,kind:r.kind,question:r.question,options:r.options,answer:r.answer,machine:r.machine,machine_p:r.machine_p,explain:r.explain,question_en:r.question_en,options_en:r.options_en,explain_en:r.explain_en})).filter(q=>q.n)}catch(e){}
+ return {quiz:qz,settings:Object.fromEntries(s.map(r=>[r.key,r.value])),
   source:src.map(r=>({kind:r.kind,text:r.text})),
   gaps:g.map(r=>({n:+r.n,label:r.label,options:split(r.options),answer:r.answer,explain:r.explain,label_en:r.label_en,options_en:split(r.options_en),answer_en:r.answer_en,explain_en:r.explain_en})),
   model:m.map(r=>({question:r.question,candidate:r.candidate,prob:parseFloat(r.prob)||0,question_en:r.question_en,candidate_en:r.candidate_en})),
@@ -173,6 +193,7 @@ function srcBlocks(){return (LANG=="en"?["english","hebrew","translit"]:["hebrew
 function ex1(){
  const rv=yes(S("ex1_reveal"));
  let h=`<h2>${esc(S("ex1_title"))}</h2>
+ ${S("ex1_why")?`<div class="box why"><b>${tt("למה התרגיל הזה, ומה עושים בו?","Why this exercise, and what will you do?")}</b><br>${esc(S("ex1_why"))}</div>`:""}
  <div class="box note"><b>${tt("מה זה משחק שאנון?","What is Shannon's game?")}</b><br>${esc(S("ex1_shannon"))}</div>
  <div class="box src"><div class="muted">${esc(S("ex1_source_note"))}</div>
  ${srcBlocks()}</div>
@@ -204,6 +225,7 @@ function ex1(){
  const qs=[...new Set(C.model.map(m=>m.question))];
  for(const q of qs){const e=C.model.filter(m=>m.question==q).map(m=>[m.candidate,m.prob]);const qm=C.model.find(m=>m.question==q);h+=`<h3 dir="auto" style="text-align:${tt("right","left")}">${esc(F(qm,"question"))}</h3>`+bars(e,100,rv?(q.includes("עיר")?C.gaps[3]?.answer:C.gaps[1]?.answer):null)}
  h+=`<div class="box note" style="margin-top:14px">${esc(S("ex1_discussion"))}</div></div>`;
+ h+=`${rv&&S("ex1_lesson")?`<div class="box lesson">${esc(S("ex1_lesson")).replace(/^([^:]+:)/,"<b>$1</b>")}</div>`:""}`;
  return h;
 }
 const CHAT_MAP={bel:"בל",bēl:"בל",nabu:"נבו","nabû":"נבו",marduk:"מרדוך",shamash:"שמש","šamaš":"שמש",nergal:"נרגל",yahu:"יהו","yāhû":"יהו",yahweh:"יהו",yaw:"יהו","yāw":"יהו",yhwh:"יהו",yah:"יהו",sin:"סין",ea:"אאה"};
@@ -214,7 +236,7 @@ const pname=p=>p.replace(/\s*\([^()]*\)\s*$/,"").trim();
 const short=n=>n;
 function graph(merge,removed){
  const canon=n=>merge[n]||n;const adj=new Map();
- for(const c of C.cards){if(c.id==removed)continue;const ps=[...new Set(c.persons.map(p=>canon(pname(p))))];
+ for(const c of C.cards){if(Array.isArray(removed)?removed.includes(c.id):c.id==removed)continue;const ps=[...new Set(c.persons.map(p=>canon(pname(p))))];
   for(const p of ps)if(!adj.has(p))adj.set(p,new Set());
   for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){adj.get(ps[i]).add(ps[j]);adj.get(ps[j]).add(ps[i])}}
  return adj}
@@ -256,7 +278,7 @@ function netSVG(dec,removed,showNums,big){
 function allPersons(){return [...new Set(C.cards.flatMap(c=>c.persons.map(pname)))]}
 function ex2(){
  const rv=yes(S("ex2_reveal")),rem=S("ex2_remove");
- let h=`<h2>${esc(S("ex2_title"))}</h2><div class="box note">${esc(S("ex2_intro"))}</div>
+ let h=`<h2>${esc(S("ex2_title"))}</h2>${S("ex2_why")?`<div class="box why"><b>${tt("למה התרגיל הזה, ומה עושים בו?","Why this exercise, and what will you do?")}</b><br>${esc(S("ex2_why"))}</div>`:""}<div class="box note">${esc(S("ex2_intro"))}</div>
  <div class="box"><div class="step">${esc(S("ex2_step1"))}</div><div class="cards">`+
  C.cards.map(c=>`<div class="tab ${st.removed&&c.id==rem?"off":""}"><b class="ltr">${esc(c.id)}</b> · ${esc(F(c,"when"))}<div class="muted">${esc(F(c,"type"))}</div><ul>${(LANG=="en"&&c.persons_en&&c.persons_en.length?c.persons_en:c.persons).map(p=>`<li class="ltr" style="text-align:${tt("right","left")}">${esc(p)}</li>`).join("")}</ul></div>`).join("")+`</div></div>`;
  h+=`<div class="box"><div class="step">${esc(S("ex2_step2"))}</div>
@@ -274,6 +296,99 @@ function ex2(){
  if(S("form_url")){const L=latest("2");h+=`<div class="box"><div class="step">${tt("החדר","The room")} (${L.length} ${tt("משתתפים","participants")})</div><h3>${tt("מי הצומת המגשר לדעת החדר?","Who is the bridging node, according to the room?")}</h3>`+bars(tally(L.map(o=>o.broker&&short(o.broker))),L.filter(o=>o.broker).length);
   for(const d of C.decisions){const t=tally(L.map(o=>o.d&&o.d[d.id]));h+=`<h3>${esc(F(d,"question"))}</h3>`+bars(t,L.filter(o=>o.d&&o.d[d.id]).length,rv?d.answer:null)}h+=`</div>`}
  if(rv)h+=`<div class="box reveal">${esc(S("ex2_reveal_text"))}</div>`;
+ h+=`${rv&&S("ex2_lesson")?`<div class="box lesson">${esc(S("ex2_lesson")).replace(/^([^:]+:)/,"<b>$1</b>")}</div>`:""}`;
+ return h}
+
+/* ---------- Exercise 1 (v2): quiz, the room against the machine ---------- */
+const QT=20;
+st.qz=st.qz||{nick:"",i:0,ans:{},t0:{},sent:0};
+function qopts(q){return {he:split(q.options),en:split(q.options_en)}}
+const QO=(q,k)=>{const o=qopts(q);return LANG=="en"&&o.en[k]?o.en[k]:o.he[k]};
+const qLab=(q,v)=>{const o=qopts(q),k=o.he.indexOf(v);return k>=0?QO(q,k):v};
+function qPoints(q){const a=st.qz.ans[q.n];if(!a||a.o!=q.answer)return 0;return 500+Math.round(500*Math.max(0,QT-a.s)/QT)}
+function qTotals(){let sc=0,ok=0,okT=0,nT=0,mT=0;for(const q of C.quiz){const a=st.qz.ans[q.n],r=a&&a.o==q.answer;sc+=qPoints(q);if(r)ok++;if(q.kind=="tablet"){nT++;if(r)okT++;if(q.machine==q.answer)mT++}}return {sc,ok,okT,nT,mT}}
+function quiz(){
+ const z=st.qz,N=C.quiz.length;
+ let h=`<h2>${esc(S("q_title")||tt("תרגיל 1: החדר נגד המכונה","Exercise 1: the room against the machine"))}</h2>`;
+ if(S("q_why")&&(!st.qz.nick||st.qz.i>=C.quiz.length))h+=`<div class="box why"><b>${tt("למה התרגיל הזה, ומה עושים בו?","Why this exercise, and what will you do?")}</b><br>${esc(S("q_why"))}</div>`;
+ if(!z.nick){return h+`<div class="box"><div class="step">${tt("הצטרפות","Join")}</div>
+  <input type="text" id="nick" maxlength="20" placeholder="${tt("כינוי (לא השם המלא)","Nickname (not your full name)")}">
+  <div class="row" style="margin-top:8px"><button class="btn" id="qstart">${tt("מתחילים","Start")}</button></div>
+  <div class="muted" style="margin-top:6px">${N} ${tt("שאלות, 20 שניות לכל שאלה. תשובה נכונה ומהירה = יותר נקודות. בכל שאלה תראו גם מה ענה מודל שפה.","questions, 20 seconds each. Right and fast = more points. After each question you will also see what a language model answered.")}</div></div>`}
+ if(z.i<N){const q=C.quiz[z.i],a=z.ans[q.n];if(!z.t0[q.n]){z.t0[q.n]=Date.now();save()}
+  const el=(Date.now()-z.t0[q.n])/1000,over=!a&&el>=QT,done=a||over;
+  if(over&&!a){z.ans[q.n]={o:null,s:QT};save()}
+  h+=`<div class="box"><div class="row" style="justify-content:space-between"><span class="muted">${tt("שאלה","Question")} ${z.i+1}/${N} · ${esc(z.nick)}</span><span class="qkind ${q.kind}">${q.kind=="model"?tt("חשבו כמו המכונה","Think like the machine"):tt("מה כתוב בלוח?","What does the tablet say?")}</span></div>
+  <div class="qbar"><i id="qtimer" style="width:${done?0:Math.max(0,100*(1-el/QT))}%"></i></div>
+  <h3 dir="auto" style="font-size:1.15rem">${esc(F(q,"question"))}</h3><div class="qgrid">`+
+  qopts(q).he.map((o,k)=>{let cls="";if(done){if(o==q.answer)cls="ok";else if(z.ans[q.n]&&z.ans[q.n].o==o)cls="bad"}
+   return `<button class="qopt c${k} ${cls}" data-qo="${esc(o)}" ${done?"disabled":""}>${esc(QO(q,k))}</button>`}).join("")+`</div>`;
+  if(done){const A=z.ans[q.n],r=A.o==q.answer;
+   h+=`<div class="qfb ${r?"ok":"bad"}"><b>${r?tt("נכון!","Right!")+" +"+qPoints(q):A.o?tt("לא נכון","Not right"):tt("נגמר הזמן","Time's up")}</b>`+
+   (q.kind=="tablet"?`<div class="mach">${tt("המכונה","The machine")} (Qwen2.5): <b>${esc(qLab(q,q.machine))}</b>${q.machine_p?` (${esc(q.machine_p)}%)`:""} · ${q.machine==q.answer?tt("צדקה","right"):tt("טעתה","wrong")}</div>`:"")+
+   `<div style="margin-top:6px">${esc(F(q,"explain"))}</div></div>
+   <div class="row" style="margin-top:10px"><button class="btn" id="qnext">${z.i+1<N?tt("לשאלה הבאה","Next question"):tt("לתוצאות","See results")}</button></div>`}
+  return h+`</div>`}
+ const T=qTotals();if(!z.sent){z.sent=1;save();send({ex:"q",nick:z.nick,score:T.sc,ok:T.ok,okT:T.okT,a:Object.fromEntries(Object.entries(z.ans).map(([k,v])=>[k,v.o]))})}
+ h+=`<div class="box"><h3>${tt("התוצאה שלכם","Your result")}: <span style="color:var(--rust);font-size:1.6rem">${T.sc}</span> ${tt("נקודות","points")}</h3>
+ <div class="stats"><span class="stat">${tt("בשאלות על הלוח: אתם","Tablet questions: you")} <b>${T.okT}/${T.nT}</b></span><span class="stat">${tt("המכונה","the machine")} <b>${T.mT}/${T.nT}</b></span></div>
+ <div class="muted">${tt("הניקוד נשלח לטבלת המובילים על המסך.","Your score was sent to the leaderboard on the screen.")}</div>
+ <div class="row" style="margin-top:8px"><button class="btn ghost" id="qresend">${tt("שליחה חוזרת","Send again")}</button><button class="btn ghost" id="qreset">${tt("לשחק שוב","Play again")}</button></div></div>`;
+ if(S("q_lesson"))h+=`<div class="box lesson">${esc(S("q_lesson")).replace(/^([^:]+:)/,"<b>$1</b>")}</div>`;
+ return h}
+setInterval(()=>{if(SCREEN||view!="quiz"||!C||!C.quiz)return;const z=st.qz;if(!z.nick||z.i>=C.quiz.length)return;const q=C.quiz[z.i];if(z.ans[q.n]||!z.t0[q.n])return;
+ const el=(Date.now()-z.t0[q.n])/1000,b=$("#qtimer");if(b)b.style.width=Math.max(0,100*(1-el/QT))+"%";if(el>=QT)render()},250);
+
+/* ---------- Exercise 2 (v2): team challenge, engineer the bridge ---------- */
+st.tm=st.tm||{team:0,dec:{},lost:[],why:"",sent:0};
+const TARGETS=()=>split(S("team_targets")||"Ṣidqī-Yāw/Šillem;Rapā-Yāw/Samak-Yāw;Šikin-Yāw");
+const LEVEL=[tt("קל","easy"),tt("בינוני","medium"),tt("קשה","hard")];
+function teamTarget(n){const T=TARGETS();return T[(n-1)%T.length]}
+function teamState(t){const dec=Object.fromEntries(Object.entries(t.dec).filter(([k,v])=>v).map(([k])=>[k,"כן"]));
+ const adj=graph(mergeMap(dec),t.lost),B=betweenness(adj),top=Object.entries(B).sort((a,b)=>b[1]-a[1]);
+ const tg=teamTarget(t.team),ok=top[0]&&top[0][0]==tg&&top[0][1]>0&&(!top[1]||top[0][1]>top[1][1]);
+ return {dec,top,ok,tg,score:ok?100-25*t.lost.length:0}}
+function team(){
+ const t=st.tm,rv=yes(S("ex2_reveal"));
+ let h=`<h2>${esc(S("t_title")||tt("תרגיל 2: הנדסו את הצומת המגשר","Exercise 2: engineer the bridge"))}</h2>`;
+ if(S("t_why"))h+=`<div class="box why"><b>${tt("למה התרגיל הזה, ומה עושים בו?","Why this exercise, and what will you do?")}</b><br>${esc(S("t_why"))}</div>`;
+ h+=`<div class="box"><div class="step">${tt("1. בחרו את מספר הקבוצה שלכם","1. Choose your team number")}</div><div class="opts">`+
+  [1,2,3,4,5,6].map(n=>`<button class="opt ${t.team==n?"on":""}" data-team="${n}">${tt("קבוצה","Team")} ${n}</button>`).join("")+`</div></div>`;
+ if(!t.team)return h;
+ const R=teamState(t),lvl=TARGETS().indexOf(R.tg);
+ h+=`<div class="box mission"><div class="step">${tt("המשימה שלכם","Your mission")} · ${LEVEL[lvl]||""}</div>
+ ${tt("להפוך את","Make")} <b class="ltr">${esc(R.tg)}</b> ${tt("לצומת המגשר: ציון ה-Betweenness הגבוה ביותר ברשת, לבד במקום הראשון. מותר: להחליט אילו רישומים הם אותו אדם, ולהכריז שעד שני לוחות \"אבדו בשוק העתיקות\". כל לוח שאבד עולה 25 נקודות. ובסוף: לנמק היסטורית, כאילו זה פרק במאמר.","the bridging node: the highest Betweenness score in the network, alone in first place. You may decide which records are the same person, and declare up to two tablets \"lost on the antiquities market\". Each lost tablet costs 25 points. At the end, justify it historically, as if it were a section of an article.")}</div>`;
+ h+=`<div class="box"><div class="step">${tt("2. החלטות זיהוי","2. Identity decisions")}</div>`;
+ for(const d of C.decisions)h+=`<div class="q"><b>${esc(F(d,"question"))}</b><div class="opts"><button class="opt ${t.dec[d.id]?"on":""}" data-td="${d.id}" data-v="1">${tt("אדם אחד","One person")}</button><button class="opt ${!t.dec[d.id]?"on":""}" data-td="${d.id}" data-v="0">${tt("לא לאחד","Keep apart")}</button></div>`+(rv?`<div class="reveal">${tt("הכרעת החוקרים","The researchers' decision")}: <b>${esc(F(d,"answer"))}</b></div>`:"")+`</div>`;
+ h+=`</div>`;
+ h+=`<div class="box"><div class="tstatus ${R.ok?"ok":"no"}">${R.ok?tt("הצלחתם! ","Done! ")+esc(R.tg)+tt(" הוא הצומת המגשר. ניקוד: "," is the bridging node. Score: ")+R.score:tt("עוד לא. הצומת המגשר כרגע: ","Not yet. The bridging node right now: ")+`<span class="ltr">${esc(R.top[0]?R.top[0][0]:"")}</span>`}</div>
+ ${netSVG(R.dec,t.lost,true)}</div>`;
+ h+=`<div class="box"><div class="step">${tt("3. לוחות שאבדו (עד שניים)","3. Lost tablets (up to two)")}</div><div class="cards">`+
+  C.cards.map(c=>{const off=t.lost.includes(c.id);return `<div class="tab ${off?"off":""}"><b class="ltr">${esc(c.id)}</b> · ${esc(F(c,"when"))}<ul>${(LANG=="en"&&c.persons_en&&c.persons_en.length?c.persons_en:c.persons).map(p=>`<li class="ltr" style="text-align:${tt("right","left")}">${esc(p)}</li>`).join("")}</ul><button class="opt small" data-lost="${esc(c.id)}">${off?tt("להחזיר","Restore"):tt("אבד","Lost")}</button></div>`}).join("")+`</div><div class="tstatus ${R.ok?"ok":"no"}" style="margin-top:8px">${R.ok?"✓ "+tt("הצלחתם","Done"):tt("הצומת המגשר כרגע: ","Bridging node right now: ")+`<span class="ltr">${esc(R.top[0]?R.top[0][0]:"")}</span>`}</div></div>`;
+ h+=`<div class="box"><div class="step">${tt("4. הנימוק ההיסטורי","4. The historical justification")}</div>
+ <textarea id="twhy" rows="3" placeholder="${tt("למה ההחלטות שלכם סבירות היסטורית? משפט או שניים.","Why are your decisions historically plausible? One or two sentences.")}">${esc(t.why)}</textarea>
+ <div class="row" style="margin-top:8px"><button class="btn" id="tsend">${tt("שליחה למסך","Send to the screen")}</button></div></div>`;
+ if(rv&&S("t_lesson"))h+=`<div class="box lesson">${esc(S("t_lesson")).replace(/^([^:]+:)/,"<b>$1</b>")}</div>`;
+ return h}
+
+/* ---------- presenter screen (v2) ---------- */
+function screen2(){
+ const url=location.href.split("?")[0];
+ let qr="";try{const q=qrcode(0,"M");q.addData(url);q.make();qr=q.createSvgTag({cellSize:5,margin:2})}catch(e){}
+ const LQ=latest("q").filter(o=>o.nick),LT=latest("t");
+ const lb=[...LQ].sort((a,b)=>b.score-a.score).slice(0,10);
+ const nT=C.quiz.filter(q=>q.kind=="tablet").length,mT=C.quiz.filter(q=>q.kind=="tablet"&&q.machine==q.answer).length;
+ const avg=LQ.length?(LQ.reduce((s,o)=>s+(o.okT||0),0)/LQ.length):0;
+ let h=`<div class="sgrid"><div class="box"><h2>${tt("היכנסו מהטלפון או מהלפטופ","Join from your phone or laptop")}</h2><div id="qr">${qr}</div><div class="ltr" style="font-size:1.1rem;margin-top:8px">${esc(url)}</div>
+ <div class="muted" style="margin-top:6px">${tt("חדר","Room")}: ${esc(S("room"))} · ${S("form_url")?tt("ספירה פעילה","count active"):tt("ספירה כבויה","count off")}</div></div>
+ <div class="box"><h2>${tt("החדר נגד המכונה","The room against the machine")}</h2><div class="vs"><div><span>${tt("החדר (ממוצע)","The room (average)")}</span><b>${avg.toFixed(1)}/${nT}</b></div><div><span>${tt("המכונה","The machine")}</span><b>${mT}/${nT}</b></div></div>
+ <div class="muted">${tt("תשובות נכונות בשאלות על הלוח","Right answers on the tablet questions")} · ${LQ.length} ${tt("משתתפים","players")}</div>
+ <h3>${tt("טבלת המובילים","Leaderboard")}</h3><ol class="lb">${lb.map(o=>`<li><span>${esc(o.nick)}</span><b>${o.score}</b></li>`).join("")||`<div class="muted">${tt("עוד אין תוצאות.","No results yet.")}</div>`}</ol></div>
+ <div class="box"><h2>${tt("כמה מהחדר צדקו, שאלה אחר שאלה","How much of the room was right, question by question")}</h2>`+
+ C.quiz.map(q=>{const n=LQ.filter(o=>o.a&&q.n in o.a).length,r=LQ.filter(o=>o.a&&o.a[q.n]==q.answer).length;
+  return `<div class="bar"><span>${q.n}. ${q.kind=="model"?tt("(מכונה) ","(machine) "):""}${esc(qLab(q,q.answer))}</span>${q.kind=="tablet"?(q.machine==q.answer?" 🤖✓":" 🤖✗"):""}</span><span class="t"><i style="width:${n?(100*r/n).toFixed(0):0}%"></i></span><span class="v">${n?Math.round(100*r/n)+"%":"–"}</span></div>`}).join("")+`</div>
+ <div class="box"><h2>${tt("אתגר הקבוצות","The team challenge")}</h2><table class="tt"><tr><th>${tt("קבוצה","Team")}</th><th>${tt("יעד","Target")}</th><th>${tt("הצליחו?","Done?")}</th><th>${tt("לוחות שאבדו","Lost")}</th><th>${tt("נימוק","Justification")}</th></tr>`+
+ [...LT].sort((a,b)=>a.team-b.team).map(o=>`<tr><td>${o.team}</td><td class="ltr">${esc(o.target)}</td><td>${o.ok?"✓ "+o.score:"✗"}</td><td class="ltr">${esc((o.lost||[]).join(", "))}</td><td>${esc(o.why||"")}</td></tr>`).join("")+`</table></div></div>`;
  return h}
 
 /* ---------- presenter screen ---------- */
@@ -292,12 +407,12 @@ function screen(){
 
 /* ---------- render & events ---------- */
 function render(){
- buildTR();document.documentElement.lang=LANG;document.documentElement.dir=tt("rtl","ltr");document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang==LANG));$("#nav1").textContent=tt("תרגיל 1 · משחק שאנון","Exercise 1 · Shannon's game");$("#nav2").textContent=tt("תרגיל 2 · הרשת","Exercise 2 · The network");
+ buildTR();document.documentElement.lang=LANG;document.documentElement.dir=tt("rtl","ltr");document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang==LANG));$("#nav1").textContent=tt("משחק שאנון","Shannon's game");$("#nav2").textContent=tt("הרשת","The network");$("#navq").textContent=tt("תרגיל 1 · החדר נגד המכונה","Exercise 1 · Room vs machine");$("#navt").textContent=tt("תרגיל 2 · הנדסו את הצומת","Exercise 2 · Engineer the bridge");document.querySelectorAll("nav .classic").forEach(b=>b.style.display=CLASSIC?"":"none");
  document.title=S("title")+tt(" · תרגילים"," · Exercises");$("#title").textContent=S("title");$("#subtitle").textContent=S("subtitle");
  const y=scrollY;
- if(SCREEN){document.body.classList.add("screen");$("#nav").style.display="none";$("#main").innerHTML=screen()}
+ if(SCREEN){document.body.classList.add("screen");$("#nav").style.display="none";$("#main").innerHTML=(CLASSIC||!C.quiz||!C.quiz.length)?screen():screen2()}
  else{document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==view));
-  $("#main").innerHTML=(view=="ex1"?ex1():ex2())+`<div class="status">${esc(S("sources"))}<br>${SRC=="live"?tt("התוכן מתעדכן מהגיליון","Content updates from the sheet"):tt("עותק שמור של התוכן","Saved copy of the content")}</div>`}
+  $("#main").innerHTML=({ex1,ex2,quiz,team}[view]||quiz)()+`<div class="status">${esc(S("sources"))}<br>${SRC=="live"?tt("התוכן מתעדכן מהגיליון","Content updates from the sheet"):tt("עותק שמור של התוכן","Saved copy of the content")}</div>`}
  scrollTo(0,y)}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.lang){LANG=b.dataset.lang;localStorage.setItem(LS+"lang",LANG);render();return}
@@ -311,11 +426,21 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(b.id=="send2a"){st.shown=1;save();send({ex:"2",broker:st.broker,d:st.d,why:st.why});render();return}
  if(b.id=="send2b"){send({ex:"2",broker:st.broker,d:st.d,why:st.why});loadResp().then(render);return}
  if(b.id=="rm"){st.removed=!st.removed;save();render();return}
+ if(b.id=="qstart"){const n=($("#nick").value||"").trim().slice(0,20);if(!n){toast(tt("כתבו כינוי","Type a nickname"));return}st.qz={nick:n,i:0,ans:{},t0:{},sent:0};save();render();return}
+ if(b.dataset.qo!==undefined){const q=C.quiz[st.qz.i];if(!q||st.qz.ans[q.n])return;st.qz.ans[q.n]={o:b.dataset.qo,s:Math.min(QT,(Date.now()-st.qz.t0[q.n])/1000)};save();render();return}
+ if(b.id=="qnext"){st.qz.i++;save();render();scrollTo(0,0);return}
+ if(b.id=="qresend"){const T=qTotals();send({ex:"q",nick:st.qz.nick,score:T.sc,ok:T.ok,okT:T.okT,a:Object.fromEntries(Object.entries(st.qz.ans).map(([k,v])=>[k,v.o]))});return}
+ if(b.id=="qreset"){st.qz={nick:st.qz.nick,i:0,ans:{},t0:{},sent:0};save();render();return}
+ if(b.dataset.team){st.tm.team=+b.dataset.team;save();render();return}
+ if(b.dataset.td){st.tm.dec[b.dataset.td]=b.dataset.v=="1";save();render();return}
+ if(b.dataset.lost){const L=st.tm.lost,id=b.dataset.lost;if(L.includes(id))L.splice(L.indexOf(id),1);else{if(L.length>=2){toast(tt("אפשר לאבד עד שני לוחות","You can lose at most two tablets"));return}L.push(id)}save();render();return}
+ if(b.id=="tsend"){const R=teamState(st.tm);send({ex:"t",team:st.tm.team,target:R.tg,ok:R.ok,score:R.score,dec:st.tm.dec,lost:st.tm.lost,why:st.tm.why});return}
 });
 document.addEventListener("input",e=>{const t=e.target;
  if(t.dataset.gt){const v=t.value.trim();if(v)st.g[t.dataset.gt]=v;else delete st.g[t.dataset.gt];save()}
  if(t.dataset.chat!==undefined){st.chat[+t.dataset.chat]=t.value;save()}
- if(t.dataset.why){st.why[t.dataset.why]=t.value;save()}});
+ if(t.dataset.why){st.why[t.dataset.why]=t.value;save()}
+ if(t.id=="twhy"){st.tm.why=t.value;save()}});
 document.addEventListener("change",e=>{if(e.target.id=="broker"){st.broker=e.target.value;save();render()}});
 const typing=()=>document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
 (async()=>{await load();await loadResp();render();

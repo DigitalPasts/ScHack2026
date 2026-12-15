@@ -344,10 +344,12 @@ setInterval(()=>{if(SCREEN||view!="quiz"||!C||!C.quiz)return;const z=st.qz;if(!z
 
 /* ---------- Exercise 2 (v2): team challenge, engineer the bridge ---------- */
 st.tm=st.tm||{team:0,dec:{},lost:[],why:"",sent:0};
-const TARGETS=()=>split(S("team_targets")||"Ṣidqī-Yāw/Šillem;Rapā-Yāw/Samak-Yāw;Šikin-Yāw");
+const TARGETS=()=>split(S("team_targets")||"Rapā-Yāw/Samak-Yāw;Ṣidqī-Yāw/Šillem;Šikin-Yāw");
+const DEFEND="Ṣidqī-Yāw/Šillem",LOCKED=["D1","D2"];
+const isDef=t=>t.team&&teamTarget(t.team)==DEFEND;
 const LEVEL=[tt("קל","easy"),tt("בינוני","medium"),tt("קשה","hard")];
 function teamTarget(n){const T=TARGETS();return T[(n-1)%T.length]}
-function teamState(t){const dec=Object.fromEntries(Object.entries(t.dec).filter(([k,v])=>v).map(([k])=>[k,"כן"]));
+function teamState(t){if(isDef(t))for(const k of LOCKED)t.dec[k]=true;const dec=Object.fromEntries(Object.entries(t.dec).filter(([k,v])=>v).map(([k])=>[k,"כן"]));
  const adj=graph(mergeMap(dec),t.lost),B=betweenness(adj),top=Object.entries(B).sort((a,b)=>b[1]-a[1]);
  const tg=teamTarget(t.team),ok=top[0]&&top[0][0]==tg&&top[0][1]>0&&(!top[1]||top[0][1]>top[1][1]);
  return {dec,top,ok,tg,score:ok?100-25*t.lost.length:0}}
@@ -361,14 +363,19 @@ function team(){
  const R=teamState(t),lvl=TARGETS().indexOf(R.tg);
  const HE={"Ṣidqī-Yāw/Šillem":"צדקיהו בן שלים","Rapā-Yāw/Samak-Yāw":"רפאיהו בן סמכיהו","Šikin-Yāw":"שכניהו"};
  const tgN=LANG=="en"?esc(R.tg):`${esc(HE[R.tg]||R.tg)} (<span class="ltr">${esc(R.tg.split("/")[0])}</span>)`;
- h+=`<div class="box mission"><div class="step">${tt("המשימה של קבוצה","Mission of team")} ${t.team} · ${tt("רמת קושי","difficulty")}: ${LEVEL[lvl]||""}</div>
- <p>${tt("הפכו את","Make")} <b>${tgN}</b> ${tt("לצומת המגשר: האדם שהכי הרבה מסלולים בין אנשים אחרים ברשת עוברים דרכו.","the bridging node: the person through whom the most paths between other people in the network run.")}</p>
+ const DEF=R.tg==DEFEND;
+ h+=`<div class="box mission"><div class="step">${tt("המשימה של קבוצה","Mission of team")} ${t.team} · ${tt("רמת קושי","difficulty")}: ${LEVEL[lvl]||""}</div>`+(DEF?
+ `<p>${tt("משימה הפוכה: להגן על","A reverse mission: defend")} <b>${tgN}</b>.</p>
+ <p>${tt("החוקרים (Pearce) כבר הכריעו: בל-שר-אצר ויהו-שר-אצר הם אדם אחד, ושלוש הצורות של רפאיהו הן אדם אחד. שתי ההכרעות האלה נעולות. אחרי האיחוד רפאיהו עוקף את צדקיהו ונהיה הצומת המגשר.","The researchers (Pearce) have already decided: Bēl-šarra-uṣur and Yāhû-šarra-uṣur are one person, and the three forms of Rapā-Yāw are one person. These two decisions are locked. After the merge, Rapā-Yāw overtakes Ṣidqī-Yāw as the bridging node.")}</p>
+ <p>${tt("המשימה שלכם: להחזיר את צדקיהו למקום הראשון בלי לגעת בהכרעות הנעולות. מותר להחליט על השאלה השלישית, ולהכריז שלוח אחד או שניים \"אבדו\" (שלב 3). כל לוח כזה מוריד 25 נקודות.","Your task: put Ṣidqī-Yāw back in first place without touching the locked decisions. You may decide the third question, and declare that one or two tablets were \"lost\" (step 3). Each lost tablet costs 25 points.")}</p>
+ <p>${tt("ובשלב 4: מה זה אומר על מסקנה שאפשר להחזיק בה רק אם \"מאבדים\" ראיות?","And in step 4: what does it say about a conclusion that can only be held by \"losing\" evidence?")}</p></div>`:
+ `<p>${tt("הפכו את","Make")} <b>${tgN}</b> ${tt("לצומת המגשר: האדם שהכי הרבה מסלולים בין אנשים אחרים ברשת עוברים דרכו.","the bridging node: the person through whom the most paths between other people in the network run.")}</p>
  <p>${tt("יש לכם שני כלים, אותם כלים שיש לכל חוקר:","You have two tools, the same tools every researcher has:")}</p>
  <ul><li>${tt("שלב 2: להחליט אם שני רישומים שונים הם אותו אדם.","Step 2: decide whether two different records are the same person.")}</li>
  <li>${tt("שלב 3: להכריז שלוח אחד או שניים \"אבדו\". כל לוח כזה מוריד 25 נקודות.","Step 3: declare that one or two tablets were \"lost\". Each lost tablet costs 25 points.")}</li></ul>
- <p>${tt("הרשת והשורה \"הצומת המגשר כרגע\" מתעדכנות אחרי כל החלטה. כשתצליחו, כתבו בשלב 4 למה ההחלטות שלכם סבירות היסטורית.","The network and the line \"bridging node right now\" update after every decision. Once you succeed, write in step 4 why your decisions are historically plausible.")}</p></div>`;
+ <p>${tt("הרשת והשורה \"הצומת המגשר כרגע\" מתעדכנות אחרי כל החלטה. כשתצליחו, כתבו בשלב 4 למה ההחלטות שלכם סבירות היסטורית.","The network and the line \"bridging node right now\" update after every decision. Once you succeed, write in step 4 why your decisions are historically plausible.")}</p></div>`);
  h+=`<div class="box"><div class="step">${tt("2. החלטות זיהוי","2. Identity decisions")}</div>`;
- for(const d of C.decisions)h+=`<div class="q"><b>${esc(F(d,"question"))}</b>${F(d,"hint")?`<div class="muted">${esc(F(d,"hint"))}</div>`:""}<div class="opts"><button class="opt ${t.dec[d.id]?"on":""}" data-td="${d.id}" data-v="1">${tt("אדם אחד","One person")}</button><button class="opt ${!t.dec[d.id]?"on":""}" data-td="${d.id}" data-v="0">${tt("לא לאחד","Keep apart")}</button></div>`+(rv?`<div class="reveal">${tt("הכרעת החוקרים","The researchers' decision")}: <b>${esc(F(d,"answer"))}</b></div>`:"")+`</div>`;
+ for(const d of C.decisions){const lk=R.tg==DEFEND&&LOCKED.includes(d.id);h+=`<div class="q"><b>${esc(F(d,"question"))}</b>${lk?`<div class="muted">🔒 ${tt("נעול: כך הכריעו החוקרים","Locked: the researchers decided this")}</div>`:F(d,"hint")?`<div class="muted">${esc(F(d,"hint"))}</div>`:""}<div class="opts"><button class="opt ${t.dec[d.id]?"on":""}" data-td="${d.id}" data-v="1" ${lk?"disabled":""}>${tt("אדם אחד","One person")}</button><button class="opt ${!t.dec[d.id]?"on":""}" data-td="${d.id}" data-v="0" ${lk?"disabled":""}>${tt("לא לאחד","Keep apart")}</button></div>`+(rv?`<div class="reveal">${tt("הכרעת החוקרים","The researchers' decision")}: <b>${esc(F(d,"answer"))}</b></div>`:"")+`</div>`;}
  h+=`</div>`;
  h+=`<div class="box"><div class="tstatus ${R.ok?"ok":"no"}">${R.ok?tt("הצלחתם! ","Done! ")+esc(R.tg)+tt(" הוא הצומת המגשר. ניקוד: "," is the bridging node. Score: ")+R.score:tt("עוד לא. הצומת המגשר כרגע: ","Not yet. The bridging node right now: ")+`<span class="ltr">${esc(R.top[0]?R.top[0][0]:"")}</span>`}</div>
  ${netSVG(R.dec,t.lost,true)}</div>`;
@@ -440,8 +447,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(b.id=="qnext"){st.qz.i++;save();render();scrollTo(0,0);return}
  if(b.id=="qresend"){const T=qTotals();send({ex:"q",nick:st.qz.nick,score:T.sc,ok:T.ok,okT:T.okT,a:Object.fromEntries(Object.entries(st.qz.ans).map(([k,v])=>[k,v.o]))});return}
  if(b.id=="qreset"){st.qz={nick:st.qz.nick,i:0,ans:{},t0:{},sent:0};save();render();return}
- if(b.dataset.team){st.tm.team=+b.dataset.team;save();render();return}
- if(b.dataset.td){st.tm.dec[b.dataset.td]=b.dataset.v=="1";save();render();return}
+ if(b.dataset.team){st.tm.team=+b.dataset.team;st.tm.dec={};st.tm.lost=[];save();render();return}
+ if(b.dataset.td){if(isDef(st.tm)&&LOCKED.includes(b.dataset.td))return;st.tm.dec[b.dataset.td]=b.dataset.v=="1";save();render();return}
  if(b.dataset.lost){const L=st.tm.lost,id=b.dataset.lost;if(L.includes(id))L.splice(L.indexOf(id),1);else{if(L.length>=2){toast(tt("אפשר לאבד עד שני לוחות","You can lose at most two tablets"));return}L.push(id)}save();render();return}
  if(b.id=="tsend"){const R=teamState(st.tm);send({ex:"t",team:st.tm.team,target:R.tg,ok:R.ok,score:R.score,dec:st.tm.dec,lost:st.tm.lost,why:st.tm.why});return}
 });

@@ -399,6 +399,8 @@ function team(){
  return h}
 
 /* ---------- presenter screen (v2) ---------- */
+let SHOWANS=false;
+document.addEventListener("click",e=>{if(e.target&&e.target.id=="qshow"){SHOWANS=!SHOWANS;render()}});
 function screen2(){
  const url=location.href.split("?")[0];
  let qr="";try{const q=qrcode(0,"M");q.addData(url);q.make();qr=q.createSvgTag({cellSize:5,margin:2})}catch(e){}
@@ -411,9 +413,10 @@ function screen2(){
  <div class="box"><h2>${tt("החדר נגד המכונה","The room against the machine")}</h2><div class="vs"><div><span>${tt("החדר (ממוצע)","The room (average)")}</span><b>${avg.toFixed(1)}/${nT}</b></div><div><span>${tt("המכונה","The machine")}</span><b>${mT}/${nT}</b></div></div>
  <div class="muted">${tt("תשובות נכונות בשאלות על הלוח","Right answers on the tablet questions")} · ${LQ.length} ${tt("משתתפים","players")}</div>
  <h3>${tt("טבלת המובילים","Leaderboard")}</h3><ol class="lb">${lb.map(o=>`<li><span>${esc(o.nick)}</span><b>${o.score}</b></li>`).join("")||`<div class="muted">${tt("עוד אין תוצאות.","No results yet.")}</div>`}</ol></div>
- <div class="box"><h2>${tt("כמה מהחדר צדקו, שאלה אחר שאלה","How much of the room was right, question by question")}</h2>`+
+ <div class="box"><h2>${tt("כמה מהחדר צדקו, שאלה אחר שאלה","How much of the room was right, question by question")}</h2>
+ <button class="btn ghost" id="qshow" style="margin-bottom:8px">${SHOWANS?tt("הסתר תשובות","Hide answers"):tt("הצג תשובות","Show answers")}</button>`+
  C.quiz.map(q=>{const n=LQ.filter(o=>o.a&&q.n in o.a).length,r=LQ.filter(o=>o.a&&o.a[q.n]==q.answer).length;
-  return `<div class="bar"><span>${q.n}. ${q.kind=="model"?tt("(מכונה) ","(machine) "):""}${esc(qLab(q,q.answer))}</span>${q.kind=="tablet"?(q.machine==q.answer?" 🤖✓":" 🤖✗"):""}</span><span class="t"><i style="width:${n?(100*r/n).toFixed(0):0}%"></i></span><span class="v">${n?Math.round(100*r/n)+"%":"–"}</span></div>`}).join("")+`</div>
+  return `<div class="bar"><span>${SHOWANS?q.n+". "+esc(qLab(q,q.answer))+(q.kind=="tablet"?(q.machine==q.answer?" 🤖✓":" 🤖✗"):""):tt("שאלה","Question")+" "+q.n}</span><span class="t"><i style="width:${n?(100*r/n).toFixed(0):0}%"></i></span><span class="v">${n?Math.round(100*r/n)+"%":"–"}</span></div>`}).join("")+`</div>
  <div class="box"><h2>${tt("אתגר הקבוצות","The team challenge")}</h2><table class="tt"><tr><th>${tt("קבוצה","Team")}</th><th>${tt("יעד","Target")}</th><th>${tt("הצליחו?","Done?")}</th><th>${tt("לוחות שאבדו","Lost")}</th><th>${tt("נימוק","Justification")}</th></tr>`+
  [...LT].sort((a,b)=>a.team-b.team).map(o=>`<tr><td>${o.team}</td><td class="ltr">${esc(o.target)}</td><td>${o.ok?"✓ "+o.score:"✗"}</td><td class="ltr">${esc((o.lost||[]).join(", "))}</td><td>${esc(o.why||"")}</td></tr>`).join("")+`</table></div></div>`;
  return h}

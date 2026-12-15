@@ -75,6 +75,7 @@ select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);
 .qopt.c0{background:#8C2F1B}.qopt.c1{background:#2F5D62}.qopt.c2{background:#B07A1E}.qopt.c3{background:#4B4A7A}
 .qopt:disabled{opacity:.35;cursor:default}.qopt.ok{opacity:1;outline:4px solid #1E7B4F}.qopt.bad{opacity:.8;outline:4px dashed #222}
 .qkind{font-size:.8rem;border-radius:999px;padding:2px 10px;background:#E4EFEC}.qkind.model{background:#F3E2DA}
+.qtab{margin:10px 0 4px;background:#FBF7EE;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.95rem;line-height:1.6}.qtab summary{cursor:pointer;font-weight:600;font-size:.85rem;color:#6b5f4f}.qtab mark.qgap{background:#F3D27A;padding:0 4px;border-radius:4px;font-weight:700}.qtab .qdone{color:#2E6B4F}
 .qfb{margin-top:12px;border-radius:10px;padding:10px 12px}.qfb.ok{background:#E2F0E7}.qfb.bad{background:#F6E4DE}.mach{margin-top:4px}
 .mission{background:#FBF4E4;border:1px solid #E6D3A6}
 .tstatus{font-weight:700;margin-bottom:6px}.tstatus.ok{color:#1E7B4F}.tstatus.no{color:var(--rust)}
@@ -145,7 +146,7 @@ async function tab(name){
 const split=s=>String(s||"").split(";").map(x=>x.trim()).filter(Boolean);
 async function loadSheet(){
  const [s,src,g,m,cards,d]=await Promise.all(["settings","ex1_source","ex1_gaps","ex1_model","ex2_cards","ex2_decisions"].map(tab));
- let qz=[];try{qz=(await tab("quiz")).map(r=>({n:+r.n,kind:r.kind,question:r.question,options:r.options,answer:r.answer,machine:r.machine,machine_p:r.machine_p,explain:r.explain,question_en:r.question_en,options_en:r.options_en,explain_en:r.explain_en})).filter(q=>q.n)}catch(e){}
+ let qz=[];try{qz=(await tab("quiz")).map(r=>({n:+r.n,kind:r.kind,question:r.question,options:r.options,answer:r.answer,machine:r.machine,machine_p:r.machine_p,explain:r.explain,question_en:r.question_en,options_en:r.options_en,explain_en:r.explain_en,gap:r.gap})).filter(q=>q.n)}catch(e){}
  return {quiz:qz,settings:Object.fromEntries(s.map(r=>[r.key,r.value])),
   source:src.map(r=>({kind:r.kind,text:r.text})),
   gaps:g.map(r=>({n:+r.n,label:r.label,options:split(r.options),answer:r.answer,explain:r.explain,label_en:r.label_en,options_en:split(r.options_en),answer_en:r.answer_en,explain_en:r.explain_en})),
@@ -308,6 +309,16 @@ const QO=(q,k)=>{const o=qopts(q);return LANG=="en"&&o.en[k]?o.en[k]:o.he[k]};
 const qLab=(q,v)=>{const o=qopts(q),k=o.he.indexOf(v);return k>=0?QO(q,k):v};
 function qPoints(q){const a=st.qz.ans[q.n];if(!a||a.o!=q.answer)return 0;return 500+Math.round(500*Math.max(0,QT-a.s)/QT)}
 function qTotals(){let sc=0,ok=0,okT=0,nT=0,mT=0;for(const q of C.quiz){const a=st.qz.ans[q.n],r=a&&a.o==q.answer;sc+=qPoints(q);if(r)ok++;if(q.kind=="tablet"){nT++;if(r)okT++;if(q.machine==q.answer)mT++}}return {sc,ok,okT,nT,mT}}
+/* the promissory note shown above each quiz question: gaps as ___, current gap highlighted, answered gaps filled */
+const QGAP={1:"1",2:"3",3:"5",4:"2",5:"4",6:"name"};
+function qTablet(q){const z=st.qz,kind=LANG=="en"?"english":"hebrew";
+ const t=(C.source||[]).filter(s=>s.kind==kind).map(s=>s.text).join(" ");if(!t)return "";
+ const fill={};for(const x of C.quiz){const g=x.gap||QGAP[x.n];if(!g)continue;
+  fill[g]=x.n==q.n?`<mark class="qgap">___</mark>`:(z.ans[x.n]?`<b class="qdone">${esc(qLab(x,x.answer))}</b>`:"___")}
+ let h=esc(t).replace(/\[(\d)\]/g,(m,d)=>fill[d]!==undefined?fill[d]:"___");
+ const nm=fill.name||"___";
+ h=LANG=="en"?h.replace("Ṣidqī-Yāw","Ṣidqī-"+nm):h.replace("צדקיהו","צדק-"+nm);
+ return `<details class="qtab" open><summary>${tt("השטר: CUSAS 28 4, בבל, 550 לפנה\"ס (סיכום, לא תרגום מלא)","The note: CUSAS 28 4, Babylonia, 550 BCE (summary, not a full translation)")}</summary><div dir="auto">${h}</div></details>`}
 function quiz(){
  QT=+S("q_seconds")||45;
  const z=st.qz,N=C.quiz.length;
@@ -321,7 +332,7 @@ function quiz(){
   const el=(Date.now()-z.t0[q.n])/1000,over=!a&&el>=QT,done=a||over;
   if(over&&!a){z.ans[q.n]={o:null,s:QT};save()}
   h+=`<div class="box"><div class="row" style="justify-content:space-between"><span class="muted">${tt("שאלה","Question")} ${z.i+1}/${N} · ${esc(z.nick)}</span><span class="qkind ${q.kind}">${q.kind=="model"?tt("חשבו כמו המכונה","Think like the machine"):tt("מה כתוב בלוח?","What does the tablet say?")}</span></div>
-  <div class="qbar"><i id="qtimer" style="width:${done?0:Math.max(0,100*(1-el/QT))}%"></i></div>
+  ${q.kind=="model"?"":qTablet(q)}<div class="qbar"><i id="qtimer" style="width:${done?0:Math.max(0,100*(1-el/QT))}%"></i></div>
   <h3 dir="auto" class="qq">${esc(F(q,"question"))}</h3><div class="qgrid">`+
   qopts(q).he.map((o,k)=>{let cls="";if(done){if(o==q.answer)cls="ok";else if(z.ans[q.n]&&z.ans[q.n].o==o)cls="bad"}
    return `<button class="qopt c${k} ${cls}" data-qo="${esc(o)}" ${done?"disabled":""}>${cls=="ok"?"✓ ":""}${esc(QO(q,k))}</button>`}).join("")+`</div>`;

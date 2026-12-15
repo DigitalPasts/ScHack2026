@@ -52,17 +52,18 @@
   "ex2_lesson_en": "What we saw: the same seven tablets give completely different networks, depending on the identity decisions. If Bēl-šarra-uṣur and Yāhû-šarra-uṣur are one person (as Pearce argues), the network connects; merging Rapā-Yāw changes who the bridging node is; and removing one tablet breaks it all apart. The \"important node\" is the product of historical judgment and of what happened to survive in the archive, not a fact the computer discovered.",
   "q_title": "תרגיל 1: החדר נגד המכונה",
   "q_title_en": "Exercise 1: the room against the machine",
-  "q_why": "מודל שפה לא \"מבין\" טקסט: הוא מנחש את ההמשך השכיח ביותר לפי מה שראה. בחידון תשלימו פרטים חסרים בשטר חוב אמיתי מאל-יהודו (550 לפנה\"ס), ואחרי כל שאלה תראו מה ניחש מודל שפה אמיתי (Qwen2.5) ומה כתוב בלוח. בשתי שאלות תצטרכו לחשוב כמו המכונה. שאלו את עצמכם לאורך כל הדרך: איפה המכונה טועה, ולמה דווקא שם?",
-  "q_why_en": "A language model does not \"understand\" a text: it guesses the most common continuation, based on what it has seen. In this quiz you fill in missing details in a real promissory note from Āl-Yāhūdu (550 BCE), and after each question you see what a real language model (Qwen2.5) guessed and what the tablet says. In two questions you must think like the machine. Keep asking yourself: where does the machine go wrong, and why exactly there?",
-  "q_lesson": "מה ראינו: המכונה צדקה רק כשהתשובה הנכונה הייתה גם השכיחה (המלך). בכל מקום שבו הלוח חריג, יהודאי, מקומי, היא טעתה בביטחון: בל במקום יהו, שמש במקום יו, אורוך במקום אל-יהודו. גם רמז מפורש לא עזר. ומה שעזר לכם לנצח, בשעורה ובחודש, היה ידע היסטורי על יחידות מידה ועל עונת הקציר, לא שכיחות. המכונה מושכת לממוצע; ההיסטוריון מחפש את החריג שמסביר את הנורמה.",
-  "q_lesson_en": "What we saw: the machine was right only when the correct answer was also the common one (the king). Wherever the tablet is anomalous, Judean, local, it was confidently wrong: Bēl instead of Yāhû, Šamaš instead of Yāw, Uruk instead of Āl-Yāhūdu. Even an explicit hint did not help. What let you beat it, on the barley and the month, was historical knowledge about units and the harvest season, not frequency. The machine pulls to the mean; the historian looks for the anomaly that explains the norm.",
+  "q_why": "מודל שפה לא \"מבין\" טקסט: הוא מנחש את ההמשך השכיח ביותר לפי מה שראה. בחידון תשלימו שישה פרטים חסרים בשטר חוב אמיתי מאל-יהודו (550 לפנה\"ס). אחרי כל שאלה תראו מה התשובה הנכונה, מה ניחש מודל שפה אמיתי (Qwen2.5) ובאיזה ביטחון. שאלו את עצמכם לאורך כל הדרך: איפה המכונה טועה, ולמה דווקא שם?",
+  "q_why_en": "A language model does not \"understand\" a text: it guesses the most common continuation, based on what it has seen. In this quiz you fill in six missing details in a real promissory note from Āl-Yāhūdu (550 BCE). After each question you see the right answer, and what a real language model (Qwen2.5) guessed and how sure it was. Keep asking yourself: where does the machine go wrong, and why exactly there?",
+  "q_lesson": "מה ראינו: המכונה \"צדקה\" רק במלך, וגם שם במקרה: היא בחרה לפי שכיחות ולא לפי התאריך. בכל מקום שבו הלוח חריג, יהודאי או מקומי, היא טעתה בביטחון: בל במקום יהו, שמש במקום יו, אורוך במקום אל-יהודו. גם רמז מפורש לא עזר. ומה שעזר לכם לנצח, בשעורה ובחודש, היה ידע היסטורי על יחידות מידה ועל עונת הקציר, לא שכיחות. המכונה מושכת לממוצע; ההיסטוריון מחפש את החריג שמסביר את הנורמה.",
+  "q_lesson_en": "What we saw: the machine was \"right\" only on the king, and even there by chance: it chose by frequency, not from the date. Wherever the tablet is anomalous, Judean or local, it was confidently wrong: Bēl instead of Yāhû, Šamaš instead of Yāw, Uruk instead of Āl-Yāhūdu. Even an explicit hint did not help. What let you beat it, on the barley and the month, was historical knowledge about units and the harvest season, not frequency. The machine pulls to the mean; the historian looks for the anomaly that explains the norm.",
   "t_title": "תרגיל 2: הנדסו את הצומת המגשר",
   "t_title_en": "Exercise 2: engineer the bridge",
   "t_why": "שבעה לוחות מאל-יהודו הופכים לרשת של אנשים: כל שניים שמופיעים באותו לוח מחוברים. \"הצומת המגשר\" הוא מי שיושב על הכי הרבה מסלולים בין אחרים, ומאמרים בונים עליו טענות היסטוריות. בתרגיל כל קבוצה מקבלת אדם אחר, והמשימה היא להפוך אותו לצומת המגשר. הכלים שלכם הם הכלים של כל חוקר: להחליט אילו רישומים הם אותו אדם, ולהחליט אילו לוחות \"חסרים\". בסוף כתבו נימוק היסטורי שישכנע את החדר.",
   "t_why_en": "Seven tablets from Āl-Yāhūdu become a network of people: any two who appear on the same tablet are linked. The \"bridging node\" is whoever sits on the most paths between others, and articles build historical claims on it. Each team gets a different person, and the task is to make that person the bridging node. Your tools are every researcher's tools: deciding which records are the same person, and deciding which tablets are \"missing\". At the end, write a historical justification that will convince the room.",
   "t_lesson": "מה ראינו: מאותם שבעה לוחות אפשר \"להכתיר\" שלושה אנשים שונים. צדקיהו הוא הצומת המגשר אם לא מאחדים אף אחד; רפאיהו, אם מאחדים את שלושת הכתיבים שלו; ושכניהו, רק אם מאחדים גם אותו וגם \"מאבדים\" שני לוחות. החוקרים (Pearce) מאחדים את בל-שר-אצר עם יהו-שר-אצר ואת רפאיהו, ומשאירים את שכניהו פתוח. כלומר \"האדם המרכזי\" הוא תוצאה של החלטות זיהוי ושל מה ששרד בשוק העתיקות. לכן כל החלטה כזו צריכה להירשם ולהיות מנומקת, ולכן תמיד שואלים מה היה קורה בלי לוח אחד.",
   "t_lesson_en": "What we saw: the same seven tablets can \"crown\" three different people. Ṣidqī-Yāw is the bridging node if nobody is merged; Rapā-Yāw if his three spellings are merged; and Šikin-Yāw only if he is merged too and two tablets are \"lost\". The researchers (Pearce) merge Bēl-šarra-uṣur with Yāhû-šarra-uṣur and Rapā-Yāw, and leave Šikin-Yāw open. So \"the central person\" is the product of identity decisions and of what survived the antiquities market. That is why every such decision must be logged and justified, and why we always ask what would happen without one tablet.",
-  "team_targets": "Ṣidqī-Yāw/Šillem;Rapā-Yāw/Samak-Yāw;Šikin-Yāw"
+  "team_targets": "Ṣidqī-Yāw/Šillem;Rapā-Yāw/Samak-Yāw;Šikin-Yāw",
+  "q_seconds": "45"
  },
  "source": [
   {
@@ -508,7 +509,7 @@
  ],
  "quiz": [
   {
-   "n": 1,
+   "n": "1",
    "kind": "tablet",
    "question": "שטר חוב מאל-יהודו, 550 לפנה\"ס: \"7 כור 2 פאן 3 סאה של ___\". על מה החוב?",
    "options": "שעורה;כסף;תמרים;צמר",
@@ -521,7 +522,7 @@
    "explain_en": "Kor, pān and sūt are units of volume, and silver is weighed, not measured by volume. The model picked what is most common in promissory notes in general, ignoring the units."
   },
   {
-   "n": 2,
+   "n": "2",
    "kind": "tablet",
    "question": "\"ימסור אותה בשער הגורן בחודש ___\". באיזה חודש? (רמז: גורן = קציר)",
    "options": "ניסן;אייר;סיון;אב",
@@ -534,59 +535,33 @@
    "explain_en": "The threshing floor means harvest time, and barley in Babylonia is harvested in late spring: Simānu. Nisannu is simply the first and most frequent month in the texts."
   },
   {
-   "n": 3,
+   "n": "3",
    "kind": "tablet",
    "question": "\"כסלו, יום 16, שנה 6 של ___\" (550 לפנה\"ס). איזה מלך?",
    "options": "נבוכדנצר;נבונאיד;כורש;דריווש",
    "answer": "נבונאיד",
    "machine": "נבונאיד",
    "machine_p": "59",
-   "explain": "כאן המודל צדק. נבונאיד שכיח מאוד בשטרות מהתקופה, ובמקרה הזה השכיח הוא גם הנכון.",
+   "explain": "כאן המודל \"צדק\", אבל במקרה: הוא בחר את המלך השכיח בשטרות מהתקופה, ולא חישב מהתאריך. את התשובה קובעים מהתאריך עצמו: כסלו של שנה 6, 550 לפנה\"ס, הוא שנת המלוך השישית של נבונאיד. תשובה נכונה מסיבה לא נכונה היא לא קריאה של המקור.",
    "question_en": "\"Kislīmu, day 16, year 6 of ___\" (550 BCE). Which king?",
    "options_en": "Nebuchadnezzar;Nabonidus;Cyrus;Darius",
-   "explain_en": "Here the model was right. Nabonidus is very frequent in notes of the period, and in this case the common answer is also the correct one."
+   "explain_en": "Here the model was \"right\", but by chance: it picked the king most frequent in notes of the period, not one worked out from the date. The answer comes from the date itself: Kislīmu of year 6, 550 BCE, is the sixth regnal year of Nabonidus. A right answer for the wrong reason is not a reading of the source."
   },
   {
-   "n": 4,
-   "kind": "model",
-   "question": "חשבו כמו המכונה: ביקשנו ממודל שפה להשלים את שם המלווה, \"___-šarra-uṣur\". מה הוא ינחש?",
-   "options": "בל;נבו;מרדוך;יהו",
-   "answer": "בל",
-   "machine": "בל",
-   "machine_p": "93.5",
-   "explain": "93.5% לבל. בל-שר-אצר, כמו בלשאצר מספר דניאל, הוא השם השכיח ביותר בתבנית הזו.",
-   "question_en": "Think like the machine: we asked a language model to complete the creditor's name, \"___-šarra-uṣur\". What will it guess?",
-   "options_en": "Bēl;Nabû;Marduk;Yāhû",
-   "explain_en": "93.5% for Bēl. Bēl-šarra-uṣur, like Belshazzar in Daniel, is the most common name of this pattern."
-  },
-  {
-   "n": 5,
+   "n": "4",
    "kind": "tablet",
-   "question": "ומה כתוב בלוח באמת?",
+   "question": "שם המלווה: \"___-שר-אצר בן נובאיה\" (\"___, שמור את המלך!\"). איזה אל כתוב בלוח?",
    "options": "בל;נבו;מרדוך;יהו",
    "answer": "יהו",
    "machine": "בל",
    "machine_p": "93.5",
-   "explain": "יהו-שר-אצר. אותו אדם נקרא בל-שר-אצר בשני לוחות אחרים, וכאן הסופר בחר באל של יהודה. זה הממצא ההיסטורי, והמודל נותן לו 0%.",
-   "question_en": "And what does the tablet actually say?",
+   "explain": "יהו-שר-אצר. אותו אדם נקרא בל-שר-אצר (כמו בלשאצר בספר דניאל) בשני לוחות אחרים, וכאן הסופר בחר באל של יהודה. זה הממצא ההיסטורי. המודל נתן לבל 93.5% וליהו 0%, וגם כשאמרנו לו במפורש שהלוח מאל-יהודו והלווה יהודאי, יהו נשאר על 0%.",
+   "question_en": "The creditor's name: \"___-šarra-uṣur son of Nubāya\" (\"O ___, protect the king!\"). Which god does the tablet name?",
    "options_en": "Bēl;Nabû;Marduk;Yāhû",
-   "explain_en": "Yāhû-šarra-uṣur. The same man is Bēl-šarra-uṣur on two other tablets; here the scribe chose the god of Judah. That is the historical finding, and the model gives it 0%."
+   "explain_en": "Yāhû-šarra-uṣur. The same man is Bēl-šarra-uṣur (like Belshazzar in Daniel) on two other tablets; here the scribe chose the god of Judah. That is the historical finding. The model gave Bēl 93.5% and Yāhû 0%, and even when we told it explicitly that the tablet is from Āl-Yāhūdu and the debtor a Judean, Yāhû stayed at 0%."
   },
   {
-   "n": 6,
-   "kind": "model",
-   "question": "חשבו כמו המכונה: נתנו למודל רמז, שהלוח מאל-יהודו והלווה יהודאי. כמה סיכוי הוא נותן עכשיו ליהו?",
-   "options": "0%;בערך 10%;בערך 45%;יותר מ-90%",
-   "answer": "0%",
-   "machine": "0%",
-   "machine_p": "",
-   "explain": "עדיין 0%. ההקשר הזיז את המודל מבל לנבו (46% מול 39%), אבל יהו נשאר על אפס. ההקשר לא מציל את החריג.",
-   "question_en": "Think like the machine: we gave the model a hint, that the tablet is from Āl-Yāhūdu and the debtor is a Judean. What chance does it now give Yāhû?",
-   "options_en": "0%;About 10%;About 45%;Over 90%",
-   "explain_en": "Still 0%. The context moved the model from Bēl towards Nabû (46% vs 39%), but Yāhû stayed at zero. Context does not rescue the anomaly."
-  },
-  {
-   "n": 7,
+   "n": "5",
    "kind": "tablet",
    "question": "באיזו עיר נכתב הלוח?",
    "options": "בבל;אורוך;ניפור;אל-יהודו",
@@ -599,7 +574,7 @@
    "explain_en": "Āl-Yāhūdu, \"Judah-town\". The place barely appears in the texts the model has seen, and what is missing from the archive the model cannot guess."
   },
   {
-   "n": 8,
+   "n": "6",
    "kind": "tablet",
    "question": "שם הלווה: \"צדק-___ בן שלים\". מה החלק החסר?",
    "options": "יו (Yāw);שמש;בל;נבו",
@@ -607,7 +582,7 @@
    "machine": "שמש",
    "machine_p": "99",
    "explain": "צדקיהו (Ṣidqī-Yāw), שם יהודאי מובהק. המודל נתן כמעט 100% לשמש: גם כאן הוא הופך את היהודאי לבבלי.",
-   "question_en": "The debtor's name: \"Ṣidqī-___ son of Šillem\". What is missing?",
+   "question_en": "The debtor's name: \"Ṣidqī-___ son of Šillim\". What is missing?",
    "options_en": "Yāw;Šamaš;Bēl;Nabû",
    "explain_en": "Ṣidqī-Yāw, a distinctly Judean name. The model gave Šamaš almost 100%: here too it turns the Judean into a Babylonian."
   }

@@ -442,7 +442,7 @@ function render(){
  const y=scrollY;
  if(SCREEN){document.body.classList.add("screen");$("#nav").style.display="none";$("#main").innerHTML=(CLASSIC||!C.quiz||!C.quiz.length)?screen():screen2()}
  else{document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==view));
-  $("#main").innerHTML=({ex1,ex2,quiz,team}[view]||quiz)()+`<div class="status">${esc(S("sources"))}<br>${SRC=="live"?tt("התוכן מתעדכן מהגיליון","Content updates from the sheet"):tt("עותק שמור של התוכן","Saved copy of the content")}</div>`}
+  $("#main").innerHTML=({ex1,ex2,quiz,team}[view]||quiz)()+`<div class="status">${esc(S("sources"))}<br>${SRC=="live"?tt("התוכן מתעדכן מהגיליון","Content updates from the sheet"):tt("עותק שמור של התוכן","Saved copy of the content")}<br>${tt("לציטוט","How to cite")}: Gordin, Klein &amp; Assouline 2026, <a href="https://doi.org/10.5281/zenodo.25344472" target="_blank" rel="noopener">doi.org/10.5281/zenodo.25344472</a> · CC BY 4.0</div>`}
  scrollTo(0,y)}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.lang){LANG=b.dataset.lang;localStorage.setItem(LS+"lang",LANG);render();return}

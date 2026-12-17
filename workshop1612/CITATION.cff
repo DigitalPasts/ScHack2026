@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite them as below."
+type: dataset
+title: "Do Androids Dream of Electric Sheep? Three Theses on Computational Historical Research: Slides and Exercises"
+authors:
+  - family-names: Gordin
+    given-names: Shai
+    orcid: "https://orcid.org/0000-0002-8359-382X"
+    affiliation: "Digital Pasts Lab, Ariel University"
+  - family-names: Klein
+    given-names: Stav
+    orcid: "https://orcid.org/0009-0005-9170-9385"
+    affiliation: "Digital Pasts Lab, Ariel University"
+  - family-names: Assouline
+    given-names: Yael
+    orcid: "https://orcid.org/0009-0000-0278-2016"
+date-released: 2026-12-17
+version: "1.0"
+doi: 10.5281/zenodo.25344472
+license: CC-BY-4.0
+url: "https://digitalpasts.github.io/ScHack2026/workshop1612/"
+repository-code: "https://github.com/DigitalPasts/ScHack2026/tree/main/workshop1612"
+keywords:
+  - computational history
+  - digital humanities
+  - large language models
+  - prosopography
+  - network analysis
+  - Āl-Yāhūdu
+  - Neo-Babylonian
+  - teaching materials
+abstract: >-
+  Slides and interactive exercises from the morning theory session of the
+  Computational History Workshop (Israel Historical Society and Fulbright
+  Israel, Van Leer Institute, Jerusalem, 16 December 2026). The talk proposes
+  three theses on computational historical research and tests them on a case
+  study of Judean exiles in Babylonia (Āl-Yāhūdu, CUSAS 28).
+references:
+  - type: article
+    title: "In Search of Lost Time: Estimating Dates of Broken Cuneiform Documents"
+    authors:
+      - family-names: Klein
+        given-names: Stav
+      - family-names: Romach
+        given-names: Avital
+      - family-names: Gordin
+        given-names: Shai
+    year: 2026
+    doi: 10.21203/rs.3.rs-9033722/v1
+    notes: "Research Square preprint"
